@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hungarian Language Learning Hub</title>
+<style>
+:root{--bg:#f7f4ef;--bg2:#eee9e1;--bg3:#fff;--text:#1a1612;--text2:#5a4e3c;--accent:#c1440e;--accent2:#e8a045;--accent3:#2e7d5e;--border:#d4c8b8;--card:#fff;--sh:0 2px 12px rgba(0,0,0,.08);--sh2:0 4px 24px rgba(0,0,0,.13);--r:12px;--r2:8px;--tr:.2s ease}
+[data-theme=dark]{--bg:#131210;--bg2:#1e1c18;--bg3:#252320;--text:#f0ebe2;--text2:#a89880;--accent:#e05a20;--border:#3a352c;--card:#1e1c18;--sh:0 2px 12px rgba(0,0,0,.4);--sh2:0 4px 24px rgba(0,0,0,.5)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.6;min-height:100vh;transition:background var(--tr),color var(--tr)}
+button{cursor:pointer;font-family:inherit}
+#hdr{background:var(--bg3);border-bottom:2px solid var(--accent);position:sticky;top:0;z-index:100;box-shadow:var(--sh)}
+.hi{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:12px;height:64px}
+.logo{font-family:Georgia,serif;font-size:1.2rem;font-weight:700;color:var(--accent);flex:1;line-height:1.2}
+.logo span{display:block;font-size:.65rem;font-family:system-ui;color:var(--text2);font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+#tbtn{background:none;border:2px solid var(--border);border-radius:50px;padding:5px 12px;color:var(--text2);font-size:.82rem;transition:all var(--tr)}
+#tbtn:hover{border-color:var(--accent);color:var(--accent)}
+#nav{background:var(--bg2);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+#nav::-webkit-scrollbar{display:none}
+.ni{max-width:1200px;margin:0 auto;padding:0 12px;display:flex;gap:2px;white-space:nowrap;height:46px;align-items:center}
+.nb{background:none;border:none;padding:6px 13px;border-radius:50px;font-size:.83rem;color:var(--text2);transition:all var(--tr);font-weight:500}
+.nb:hover,.nb.on{background:var(--accent);color:#fff}
+#main{max-width:1200px;margin:0 auto;padding:22px 16px}
+.sec{display:none}.sec.on{display:block}
+.hero{background:linear-gradient(135deg,var(--accent),#7a2206);border-radius:var(--r);padding:34px 26px;color:#fff;margin-bottom:22px;position:relative;overflow:hidden}
+.hero::after{content:'🇭🇺';position:absolute;right:18px;bottom:2px;font-size:88px;opacity:.14}
+.hero h1{font-family:Georgia,serif;font-size:1.8rem;margin-bottom:8px}
+.hero p{opacity:.9;font-size:.93rem;max-width:480px}
+.hstats{display:flex;gap:18px;margin-top:16px;flex-wrap:wrap}
+.hs .n{font-size:1.4rem;font-weight:700;font-family:Georgia,serif}
+.hs .l{font-size:.7rem;opacity:.8;text-transform:uppercase;letter-spacing:.05em}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px;margin-bottom:22px}
+.fc2{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;cursor:pointer;transition:all var(--tr);display:flex;flex-direction:column;gap:5px}
+.fc2:hover{box-shadow:var(--sh2);border-color:var(--accent);transform:translateY(-2px)}
+.fc2 .ic{font-size:1.7rem}.fc2 h3{font-size:.9rem;font-weight:700}.fc2 p{font-size:.76rem;color:var(--text2)}
+.sw{position:relative;margin-bottom:14px}
+#si{width:100%;padding:12px 16px 12px 44px;border:2px solid var(--border);border-radius:50px;background:var(--card);color:var(--text);font-size:.93rem;outline:none;transition:border-color var(--tr)}
+#si:focus{border-color:var(--accent)}
+.sic{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:1.1rem;pointer-events:none}
+.sopt{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.sopt label{font-size:.81rem;color:var(--text2);display:flex;align-items:center;gap:5px;cursor:pointer}
+.sopt input[type=radio]{accent-color:var(--accent)}
+.lf{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.lb{background:var(--bg2);border:1px solid var(--border);border-radius:50px;padding:4px 13px;font-size:.78rem;color:var(--text2);cursor:pointer;transition:all var(--tr)}
+.lb:hover,.lb.on{color:#fff;border-color:transparent}
+.lb.on{background:var(--accent)}.a1.on{background:#2e7d5e}.a2.on{background:#2563a8}.b1.on{background:#7c3aed}.b2.on{background:#c1440e}.c1.on{background:#333}
+#wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:11px}
+.wc{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:13px;transition:all var(--tr)}
+.wc:hover{box-shadow:var(--sh);border-color:var(--accent2)}
+.wct{display:flex;justify-content:space-between;align-items:flex-start;gap:7px}
+.wen{font-size:.98rem;font-weight:700}.whu{font-size:.98rem;color:var(--accent);font-weight:600}
+.wpr{font-size:.77rem;color:var(--text2);font-style:italic;margin:2px 0}
+.wpos{background:var(--bg2);border-radius:4px;padding:1px 6px;font-size:.68rem;color:var(--text2);border:1px solid var(--border);white-space:nowrap}
+.wlvl{font-size:.66rem;padding:2px 6px;border-radius:50px;font-weight:600;color:#fff;white-space:nowrap}
+.ba1{background:#2e7d5e}.ba2{background:#2563a8}.bb1{background:#7c3aed}.bb2{background:#c1440e}.bc1{background:#333}
+.wex{margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:.77rem}
+.xen{color:var(--text2);margin-bottom:1px}.xhu{color:var(--accent3);font-style:italic}
+.wact{display:flex;gap:4px;margin-top:8px}
+.wb{background:none;border:1px solid var(--border);border-radius:5px;padding:2px 8px;font-size:.7rem;color:var(--text2);transition:all var(--tr)}
+.wb:hover{border-color:var(--accent);color:var(--accent)}
+.wb.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.wcat{font-size:.66rem;color:var(--text2);margin-top:2px}
+.pag{display:flex;justify-content:center;gap:6px;margin-top:18px;flex-wrap:wrap}
+.pb{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:4px 11px;font-size:.8rem;color:var(--text2);cursor:pointer;transition:all var(--tr)}
+.pb:hover,.pb.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#ri{font-size:.8rem;color:var(--text2);margin-bottom:9px}
+.fwrap{display:flex;flex-direction:column;align-items:center;gap:18px;padding:14px 0}
+.fctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.fsel{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:6px 11px;color:var(--text);font-size:.86rem}
+.fscn{width:100%;max-width:450px;height:250px;perspective:1000px}
+.fcard{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,0,.2,1);cursor:pointer}
+.fcard.flip{transform:rotateY(180deg)}
+.ffr,.fbk{position:absolute;inset:0;background:var(--card);border:2px solid var(--border);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;gap:7px;text-align:center}
+.fbk{transform:rotateY(180deg);border-color:var(--accent)}
+.fw{font-size:1.9rem;font-weight:700;font-family:Georgia,serif;color:var(--text)}
+.fh{font-size:.78rem;color:var(--text2)}
+.ft{font-size:1.75rem;font-weight:700;color:var(--accent)}
+.fp{font-size:.9rem;color:var(--text2);font-style:italic}
+.fe{font-size:.76rem;color:var(--text2);margin-top:3px}
+.feh{font-size:.76rem;color:var(--accent3);font-style:italic}
+.fnav{display:flex;gap:13px;align-items:center}
+.fbtn{background:var(--accent);border:none;border-radius:50px;padding:8px 22px;color:#fff;font-size:.88rem;font-weight:600;transition:opacity var(--tr)}
+.fbtn:hover{opacity:.85}
+.fctr{font-size:.86rem;color:var(--text2)}
+.fpb{width:100%;max-width:450px;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.fpf{height:100%;background:var(--accent);border-radius:3px;transition:width .35s}
+.qw{max-width:610px;margin:0 auto}
+.qtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px;flex-wrap:wrap}
+.qsb{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:7px 14px;font-size:.86rem}
+.qsb span{font-weight:700;color:var(--accent)}
+.qqc{background:var(--card);border:2px solid var(--border);border-radius:var(--r);padding:22px;margin-bottom:14px}
+.qql{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text2);margin-bottom:5px}
+.qqw{font-size:1.6rem;font-weight:700;font-family:Georgia,serif;color:var(--text);margin-bottom:2px}
+.qqp{font-size:.86rem;color:var(--text2);font-style:italic}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qo{background:var(--bg2);border:2px solid var(--border);border-radius:var(--r2);padding:11px;font-size:.93rem;color:var(--text);transition:all var(--tr);text-align:left;cursor:pointer}
+.qo:hover:not(:disabled){border-color:var(--accent2)}
+.qo.ok{background:#dcfce7;border-color:#16a34a;color:#15803d}
+.qo.no{background:#fee2e2;border-color:#dc2626;color:#dc2626}
+.qo:disabled{cursor:default}
+.qfb{text-align:center;padding:9px;border-radius:var(--r2);font-weight:600;margin-bottom:11px;display:none}
+.qfb.ok{background:#dcfce7;color:#15803d;display:block}
+.qfb.no{background:#fee2e2;color:#dc2626;display:block}
+.qnx{background:var(--accent);border:none;border-radius:50px;padding:10px 30px;color:#fff;font-size:.93rem;font-weight:600;margin:0 auto;display:block;cursor:pointer;transition:opacity var(--tr)}
+.qnx:hover{opacity:.85}
+.qpb{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-bottom:16px}
+.qpf{height:100%;background:var(--accent);border-radius:3px;transition:width .3s}
+.rw{text-align:center;padding:34px 16px}
+.rs{font-size:3.3rem;font-weight:700;font-family:Georgia,serif;color:var(--accent)}
+.rm{color:var(--text2);margin:8px 0 20px}
+.sbtn{background:var(--accent);border:none;border-radius:50px;padding:9px 24px;color:#fff;font-size:.9rem;font-weight:600;cursor:pointer;transition:opacity var(--tr)}
+.sbtn:hover{opacity:.85}
+.pw{max-width:660px}
+.obox{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.pcirc{position:relative;width:88px;height:88px}
+.pcirc svg{transform:rotate(-90deg)}
+.ppct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:700;color:var(--accent)}
+.pit{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:11px 15px;margin-bottom:8px;display:flex;align-items:center;gap:11px}
+.pil{flex:1;font-size:.86rem;font-weight:600}
+.pibw{flex:2;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.pib{height:100%;border-radius:3px;transition:width .5s}
+.pip{font-size:.78rem;color:var(--text2);min-width:32px;text-align:right}
+.dw2{max-width:660px}
+.dhdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.dhdr h2{font-family:Georgia,serif;font-size:1.35rem}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px}
+.dwd{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:11px;display:flex;justify-content:space-between;align-items:center;gap:7px;transition:all var(--tr)}
+.dwd.done{border-color:var(--accent3)}
+.den{font-weight:600;font-size:.9rem}.dhu{color:var(--accent);font-size:.88rem}.dpr{font-size:.73rem;color:var(--text2);font-style:italic}
+.dck{background:none;border:2px solid var(--border);border-radius:50%;width:27px;height:27px;display:flex;align-items:center;justify-content:center;font-size:.82rem;flex-shrink:0;cursor:pointer;transition:all var(--tr)}
+.dck.on{background:var(--accent3);border-color:var(--accent3);color:#fff}
+.wtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.wt{background:var(--bg2);border:1px solid var(--border);border-radius:50px;padding:5px 15px;font-size:.81rem;color:var(--text2);cursor:pointer;transition:all var(--tr)}
+.wt:hover,.wt.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.wp{display:none}.wp.on{display:block}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:9px;margin-bottom:20px}
+.kb{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:13px;text-align:center;cursor:pointer;transition:all var(--tr)}
+.kb:hover,.kb.on{border-color:var(--accent);box-shadow:var(--sh)}
+.ki{font-size:1.65rem;margin-bottom:4px}.kn{font-size:.77rem;font-weight:600}.kc{font-size:.67rem;color:var(--text2)}
+.stitle{font-family:Georgia,serif;font-size:1.3rem;color:var(--text);margin-bottom:13px;display:flex;align-items:center;gap:7px}
+.emp{text-align:center;padding:46px 18px;color:var(--text2)}
+.emp .big{font-size:3.2rem;margin-bottom:9px}
+.scard{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;max-width:360px;margin:0 auto 16px}
+.scard .ic{font-size:1.9rem;margin-bottom:6px}.scard h3{font-size:.97rem;margin-bottom:12px}
+.flabel{font-size:.8rem;color:var(--text2);margin:9px 0 4px;display:block}
+@media(max-width:600px){
+.logo{font-size:.95rem}
+.hero{padding:20px 14px}.hero h1{font-size:1.25rem}
+#wl{grid-template-columns:1fr}
+.qopts{grid-template-columns:1fr}
+.fscn{height:220px}.fw{font-size:1.5rem}.ft{font-size:1.45rem}
+.cgrid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body data-theme="light">
+<header id="hdr">
+<div class="hi">
+<div class="logo">Hungarian Language Learning Hub<span>Magyar Nyelvtanulás</span></div>
+<button id="tbtn" onclick="toggleTheme()">🌙 Dark</button>
+</div>
+</header>
+<nav id="nav">
+<div class="ni">
+<button class="nb on" onclick="showSec('home')">🏠 Home</button>
+<button class="nb" onclick="showSec('dict')">📖 Dictionary</button>
+<button class="nb" onclick="showSec('flash')">🃏 Flashcards</button>
+<button class="nb" onclick="showSec('quiz')">🧠 Quiz</button>
+<button class="nb" onclick="showSec('favs')">⭐ Favorites</button>
+<button class="nb" onclick="showSec('prog')">📊 Progress</button>
+<button class="nb" onclick="showSec('daily')">📅 Daily</button>
+<button class="nb" onclick="showSec('work')">🏭 Work</button>
+<button class="nb" onclick="showSec('cats')">🗂️ Categories</button>
+</div>
+</nav>
+<main id="main">
+<div class="sec on" id="sec-home">
+<div class="hero">
+<h1>Learn Hungarian Today</h1>
+<p>From first greetings to professional fluency. 1,500+ words, 500+ phrases, flashcards, quizzes and more.</p>
+<div class="hstats">
+<div class="hs"><div class="n" id="hw">0</div><div class="l">Words</div></div>
+<div class="hs"><div class="n">500+</div><div class="l">Phrases</div></div>
+<div class="hs"><div class="n">5</div><div class="l">Levels</div></div>
+<div class="hs"><div class="n" id="hf">0</div><div class="l">Favorites</div></div>
+</div>
+</div>
+<div class="cgrid">
+<div class="fc2" onclick="showSec('dict')"><div class="ic">📖</div><h3>Dictionary</h3><p>1,500+ words with pronunciation &amp; examples</p></div>
+<div class="fc2" onclick="showSec('flash')"><div class="ic">🃏</div><h3>Flashcards</h3><p>Flip cards to memorize vocabulary</p></div>
+<div class="fc2" onclick="showSec('quiz')"><div class="ic">🧠</div><h3>Quiz Mode</h3><p>Multiple choice with score tracking</p></div>
+<div class="fc2" onclick="showSec('daily')"><div class="ic">📅</div><h3>Daily Practice</h3><p>20 random words every day</p></div>
+<div class="fc2" onclick="showSec('work')"><div class="ic">🏭</div><h3>Hungarian for Work</h3><p>Poultry farm, factory &amp; survival</p></div>
+<div class="fc2" onclick="showSec('cats')"><div class="ic">🗂️</div><h3>Categories</h3><p>Browse by topic — greetings, food…</p></div>
+</div>
+</div>
+<div class="sec" id="sec-dict">
+<div class="stitle">📖 Dictionary</div>
+<div class="sw"><span class="sic">🔍</span><input type="text" id="si" placeholder="Search English or Hungarian…" oninput="doSearch()"></div>
+<div class="sopt">
+<label><input type="radio" name="sd" value="both" checked onchange="doSearch()"> Both</label>
+<label><input type="radio" name="sd" value="en" onchange="doSearch()"> EN→HU</label>
+<label><input type="radio" name="sd" value="hu" onchange="doSearch()"> HU→EN</label>
+</div>
+<div class="lf">
+<button class="lb on" onclick="setLv('all',this)">All</button>
+<button class="lb a1" onclick="setLv('A1',this)">A1</button>
+<button class="lb a2" onclick="setLv('A2',this)">A2</button>
+<button class="lb b1" onclick="setLv('B1',this)">B1</button>
+<button class="lb b2" onclick="setLv('B2',this)">B2</button>
+<button class="lb c1" onclick="setLv('C1',this)">C1</button>
+</div>
+<div id="ri"></div>
+<div id="wl"></div>
+<div class="pag" id="pag"></div>
+</div>
+<div class="sec" id="sec-flash">
+<div class="stitle">🃏 Flashcards</div>
+<div class="fwrap">
+<div class="fctl">
+<select class="fsel" id="fclv" onchange="initFC()"><option value="all">All Levels</option><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option><option value="C1">C1</option><option value="fav">⭐ Favorites</option></select>
+<select class="fsel" id="fccat" onchange="initFC()"><option value="all">All Categories</option></select>
+<button class="fbtn" onclick="shuffleFC()">🔀 Shuffle</button>
+</div>
+<div class="fpb"><div class="fpf" id="fpf" style="width:0%"></div></div>
+<div class="fscn">
+<div class="fcard" id="fcard" onclick="flipFC()">
+<div class="ffr"><div class="fw" id="fcw">Loading…</div><div class="fh">Tap to reveal Hungarian</div></div>
+<div class="fbk"><div class="ft" id="fct">—</div><div class="fp" id="fcp">—</div><div class="fe" id="fcee">—</div><div class="feh" id="fceh">—</div></div>
+</div>
+</div>
+<p style="font-size:.76rem;color:var(--text2)">Tap card to flip</p>
+<div class="fnav">
+<button class="fbtn" onclick="fcNav(-1)">← Prev</button>
+<div class="fctr" id="fctr">0 / 0</div>
+<button class="fbtn" onclick="fcNav(1)">Next →</button>
+</div>
+</div>
+</div>
+<div class="sec" id="sec-quiz">
+<div class="stitle">🧠 Quiz Mode</div>
+<div class="qw">
+<div id="qsetup">
+<div class="scard"><div class="ic">🎯</div><h3>Quiz Settings</h3>
+<label class="flabel">Level</label>
+<select class="fsel" id="qlv" style="width:100%;margin-bottom:9px"><option value="all">All</option><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option><option value="C1">C1</option></select>
+<label class="flabel">Questions</label>
+<select class="fsel" id="qct" style="width:100%;margin-bottom:14px"><option value="10">10</option><option value="20" selected>20</option><option value="30">30</option></select>
+<button class="sbtn" style="width:100%" onclick="startQ()">Start Quiz 🚀</button>
+</div>
+</div>
+<div id="qgame" style="display:none">
+<div class="qtop">
+<div class="qsb">Score: <span id="qs">0</span>/<span id="qt">0</span></div>
+<div class="qsb">Q<span id="qn">1</span>/<span id="qm">20</span></div>
+</div>
+<div class="qpb"><div class="qpf" id="qpf" style="width:0%"></div></div>
+<div class="qqc"><div class="qql" id="qdir">Translate to Hungarian</div><div class="qqw" id="qword">—</div><div class="qqp" id="qpron"></div></div>
+<div class="qfb" id="qfb"></div>
+<div class="qopts" id="qopts"></div>
+<br><button class="qnx" id="qnx" onclick="nextQ()" style="display:none">Next →</button>
+</div>
+<div id="qres" style="display:none" class="rw">
+<div class="rs" id="rs"></div><p class="rm" id="rm"></p>
+<button class="sbtn" onclick="restartQ()">Try Again 🔄</button>
+</div>
+</div>
+</div>
+<div class="sec" id="sec-favs">
+<div class="stitle">⭐ Favorites</div>
+<div id="favcont"></div>
+</div>
+<div class="sec" id="sec-prog">
+<div class="pw">
+<div class="stitle">📊 Progress</div>
+<div class="obox">
+<div class="pcirc">
+<svg width="88" height="88" viewBox="0 0 88 88"><circle cx="44" cy="44" r="37" fill="none" stroke="var(--border)" stroke-width="7"/><circle cx="44" cy="44" r="37" fill="none" stroke="var(--accent)" stroke-width="7" stroke-dasharray="233" stroke-dashoffset="233" id="ocirc" stroke-linecap="round"/></svg>
+<div class="ppct" id="opct">0%</div>
+</div>
+<div><div style="font-size:1.02rem;font-weight:700" id="lc">0 learned</div><div style="font-size:.8rem;color:var(--text2)">of <span id="tc">0</span> total</div><button class="sbtn" style="margin-top:10px;font-size:.77rem" onclick="resetProg()">Reset</button></div>
+</div>
+<div id="plist"></div>
+</div>
+</div>
+<div class="sec" id="sec-daily">
+<div class="dw2">
+<div class="dhdr"><h2>📅 Daily Practice</h2><button class="sbtn" onclick="newDaily()">🔀 New Set</button></div>
+<div id="dstat" style="font-size:.8rem;color:var(--text2);margin-bottom:12px"></div>
+<div class="dgrid" id="dgrid"></div>
+</div>
+</div>
+<div class="sec" id="sec-work">
+<div class="stitle">🏭 Hungarian for Work</div>
+<div class="wtabs">
+<button class="wt on" onclick="showWT('poultry',this)">🐔 Poultry Farm</button>
+<button class="wt" onclick="showWT('factory',this)">⚙️ Factory</button>
+<button class="wt" onclick="showWT('survival',this)">🗣️ Survival</button>
+<button class="wt" onclick="showWT('business',this)">💼 Business</button>
+</div>
+<div class="wp on" id="wp-poultry"></div>
+<div class="wp" id="wp-factory"></div>
+<div class="wp" id="wp-survival"></div>
+<div class="wp" id="wp-business"></div>
+</div>
+<div class="sec" id="sec-cats">
+<div class="stitle">🗂️ Categories</div>
+<div class="kgrid" id="kgrid"></div>
+<div id="kwds"></div>
+</div>
+</main>
+<script>
+const DB=[
+{en:"Hello",hu:"Szia",pron:"SEE-ah",pos:"greeting",level:"A1",cat:"Greetings",exEn:"Hello, how are you?",exHu:"Szia, hogy vagy?"},
+{en:"Good morning",hu:"Jó reggelt",pron:"YOH REG-gelt",pos:"greeting",level:"A1",cat:"Greetings",exEn:"Good morning, sir!",exHu:"Jó reggelt, uram!"},
+{en:"Good afternoon",hu:"Jó napot",pron:"YOH NAH-pot",pos:"greeting",level:"A1",cat:"Greetings",exEn:"Good afternoon everyone.",exHu:"Jó napot mindenki."},
+{en:"Good evening",hu:"Jó estét",pron:"YOH ESH-tayt",pos:"greeting",level:"A1",cat:"Greetings",exEn:"Good evening, welcome.",exHu:"Jó estét, üdvözlöm."},
+{en:"Good night",hu:"Jó éjszakát",pron:"YOH AY-sah-kaht",pos:"greeting",level:"A1",cat:"Greetings",exEn:"Good night, sleep well.",exHu:"Jó éjszakát, aludj jól."},
+{en:"Goodbye",hu:"Viszontlátásra",pron:"VEE-sont-lah-tahsh-rah",pos:"greeting",level:"A1",cat:"Greetings",exEn:"Goodbye, see you tomorrow.",exHu:"Viszontlátásra, holnap találkozunk."},
+{en:"Bye",hu:"Szia",pron:"SEE-ah",pos:"greeting",level:"A1",cat:"Greetings",exEn:"Bye! Talk later.",exHu:"Szia! Majd beszélünk."},
+{en:"Please",hu:"Kérem",pron:"KAY-rem",pos:"adverb",level:"A1",cat:"Greetings",exEn:"Please help me.",exHu:"Kérem segítsen."},
+{en:"Thank you",hu:"Köszönöm",pron:"KUH-suh-nuhm",pos:"phrase",level:"A1",cat:"Greetings",exEn:"Thank you very much.",exHu:"Köszönöm szépen."},
+{en:"You're welcome",hu:"Szívesen",pron:"SEE-veh-shen",pos:"phrase",level:"A1",cat:"Greetings",exEn:"You're welcome, no problem.",exHu:"Szívesen, semmi gond."},
+{en:"Yes",hu:"Igen",pron:"EE-gen",pos:"particle",level:"A1",cat:"Greetings",exEn:"Yes, I understand.",exHu:"Igen, értem."},
+{en:"No",hu:"Nem",pron:"nem",pos:"particle",level:"A1",cat:"Greetings",exEn:"No, thank you.",exHu:"Nem, köszönöm."},
+{en:"Sorry",hu:"Elnézést",pron:"EL-nay-zayst",pos:"phrase",level:"A1",cat:"Greetings",exEn:"Sorry, I don't understand.",exHu:"Elnézést, nem értem."},
+{en:"Excuse me",hu:"Bocsánat",pron:"BOH-chah-naht",pos:"phrase",level:"A1",cat:"Greetings",exEn:"Excuse me, where is the exit?",exHu:"Bocsánat, hol a kijárat?"},
+{en:"How are you?",hu:"Hogy vagy?",pron:"HODJ VAH-dj",pos:"phrase",level:"A1",cat:"Greetings",exEn:"Hi! How are you today?",exHu:"Szia! Hogy vagy ma?"},
+{en:"I am fine",hu:"Jól vagyok",pron:"YOHL VAH-djok",pos:"phrase",level:"A1",cat:"Greetings",exEn:"I am fine, thank you.",exHu:"Jól vagyok, köszönöm."},
+{en:"Nice to meet you",hu:"Örülök a találkozásnak",pron:"UH-ruh-luhk ah tah-lahl-koh-zahsh-nahk",pos:"phrase",level:"A1",cat:"Greetings",exEn:"Nice to meet you!",exHu:"Örülök a találkozásnak!"},
+{en:"My name is",hu:"A nevem",pron:"AH NEH-vem",pos:"phrase",level:"A1",cat:"Greetings",exEn:"My name is Anna.",exHu:"A nevem Anna."},
+{en:"What is your name?",hu:"Mi a neved?",pron:"MEE AH NEH-ved",pos:"phrase",level:"A1",cat:"Greetings",exEn:"What is your name?",exHu:"Mi a neved?"},
+{en:"Welcome",hu:"Üdvözöljük",pron:"UHD-vuh-zuhl-yuhk",pos:"phrase",level:"A1",cat:"Greetings",exEn:"Welcome to Hungary!",exHu:"Üdvözöljük Magyarországon!"},
+{en:"One",hu:"Egy",pron:"edj",pos:"number",level:"A1",cat:"Numbers",exEn:"I have one apple.",exHu:"Egy almám van."},
+{en:"Two",hu:"Kettő",pron:"KET-tuh",pos:"number",level:"A1",cat:"Numbers",exEn:"Two coffees please.",exHu:"Két kávét kérek."},
+{en:"Three",hu:"Három",pron:"HAH-rohm",pos:"number",level:"A1",cat:"Numbers",exEn:"Three tickets please.",exHu:"Három jegyet kérek."},
+{en:"Four",hu:"Négy",pron:"naydj",pos:"number",level:"A1",cat:"Numbers",exEn:"Four chairs at the table.",exHu:"Négy szék van az asztalnál."},
+{en:"Five",hu:"Öt",pron:"uht",pos:"number",level:"A1",cat:"Numbers",exEn:"Five minutes left.",exHu:"Öt perc van hátra."},
+{en:"Six",hu:"Hat",pron:"haht",pos:"number",level:"A1",cat:"Numbers",exEn:"Six eggs in the box.",exHu:"Hat tojás van a dobozban."},
+{en:"Seven",hu:"Hét",pron:"hayt",pos:"number",level:"A1",cat:"Numbers",exEn:"Seven days in a week.",exHu:"Egy héten hét nap van."},
+{en:"Eight",hu:"Nyolc",pron:"nyolts",pos:"number",level:"A1",cat:"Numbers",exEn:"Eight hours of sleep.",exHu:"Nyolc óra alvás."},
+{en:"Nine",hu:"Kilenc",pron:"KEE-lents",pos:"number",level:"A1",cat:"Numbers",exEn:"Nine students in class.",exHu:"Kilenc tanuló van az osztályban."},
+{en:"Ten",hu:"Tíz",pron:"teez",pos:"number",level:"A1",cat:"Numbers",exEn:"Ten euros please.",exHu:"Tíz eurót kérek."},
+{en:"Twenty",hu:"Húsz",pron:"hoos",pos:"number",level:"A1",cat:"Numbers",exEn:"Twenty forints.",exHu:"Húsz forint."},
+{en:"Thirty",hu:"Harminc",pron:"HAR-mints",pos:"number",level:"A1",cat:"Numbers",exEn:"Thirty minutes.",exHu:"Harminc perc."},
+{en:"Forty",hu:"Negyven",pron:"NEDJ-ven",pos:"number",level:"A1",cat:"Numbers",exEn:"Forty workers.",exHu:"Negyven munkás."},
+{en:"Fifty",hu:"Ötven",pron:"UHT-ven",pos:"number",level:"A1",cat:"Numbers",exEn:"Fifty percent.",exHu:"Ötven százalék."},
+{en:"Hundred",hu:"Száz",pron:"saaz",pos:"number",level:"A1",cat:"Numbers",exEn:"One hundred forints.",exHu:"Száz forint."},
+{en:"Thousand",hu:"Ezer",pron:"EH-zer",pos:"number",level:"A1",cat:"Numbers",exEn:"One thousand workers.",exHu:"Ezer munkás."},
+{en:"Zero",hu:"Nulla",pron:"NUL-lah",pos:"number",level:"A1",cat:"Numbers",exEn:"Zero mistakes.",exHu:"Nulla hiba."},
+{en:"First",hu:"Első",pron:"EL-shuh",pos:"adjective",level:"A1",cat:"Numbers",exEn:"First floor.",exHu:"Első emelet."},
+{en:"Half",hu:"Fél",pron:"fayl",pos:"noun",level:"A1",cat:"Numbers",exEn:"Half an hour.",exHu:"Fél óra."},
+{en:"Red",hu:"Piros",pron:"PEE-rosh",pos:"adjective",level:"A1",cat:"Colors",exEn:"The red car is fast.",exHu:"A piros autó gyors."},
+{en:"Blue",hu:"Kék",pron:"kayk",pos:"adjective",level:"A1",cat:"Colors",exEn:"The sky is blue.",exHu:"Az ég kék."},
+{en:"Green",hu:"Zöld",pron:"zuhld",pos:"adjective",level:"A1",cat:"Colors",exEn:"The grass is green.",exHu:"A fű zöld."},
+{en:"Yellow",hu:"Sárga",pron:"SHAAR-gah",pos:"adjective",level:"A1",cat:"Colors",exEn:"A yellow banana.",exHu:"Egy sárga banán."},
+{en:"White",hu:"Fehér",pron:"FEH-hayr",pos:"adjective",level:"A1",cat:"Colors",exEn:"White snow falls.",exHu:"Fehér hó esik."},
+{en:"Black",hu:"Fekete",pron:"FEH-keh-teh",pos:"adjective",level:"A1",cat:"Colors",exEn:"A black cat.",exHu:"Egy fekete macska."},
+{en:"Orange",hu:"Narancs",pron:"NAH-rahnch",pos:"adjective",level:"A1",cat:"Colors",exEn:"An orange fruit.",exHu:"Egy narancs gyümölcs."},
+{en:"Purple",hu:"Lila",pron:"LEE-lah",pos:"adjective",level:"A1",cat:"Colors",exEn:"She wears purple.",exHu:"Lilát visel."},
+{en:"Pink",hu:"Rózsaszín",pron:"ROH-zhah-seen",pos:"adjective",level:"A1",cat:"Colors",exEn:"A pink flower.",exHu:"Egy rózsaszín virág."},
+{en:"Brown",hu:"Barna",pron:"BAR-nah",pos:"adjective",level:"A1",cat:"Colors",exEn:"Brown bread.",exHu:"Barna kenyér."},
+{en:"Grey",hu:"Szürke",pron:"SUHR-keh",pos:"adjective",level:"A1",cat:"Colors",exEn:"Grey clouds.",exHu:"Szürke felhők."},
+{en:"Gold",hu:"Arany",pron:"AH-rahn-y",pos:"adjective",level:"A1",cat:"Colors",exEn:"Gold ring.",exHu:"Arany gyűrű."},
+{en:"Monday",hu:"Hétfő",pron:"HAYT-fuh",pos:"noun",level:"A1",cat:"Days",exEn:"Monday is the first workday.",exHu:"A hétfő az első munkanap."},
+{en:"Tuesday",hu:"Kedd",pron:"ked",pos:"noun",level:"A1",cat:"Days",exEn:"I work on Tuesday.",exHu:"Kedden dolgozom."},
+{en:"Wednesday",hu:"Szerda",pron:"SAIR-dah",pos:"noun",level:"A1",cat:"Days",exEn:"Wednesday is the middle of the week.",exHu:"A szerda a hét közepe."},
+{en:"Thursday",hu:"Csütörtök",pron:"CHUH-tuhr-tuhk",pos:"noun",level:"A1",cat:"Days",exEn:"We meet on Thursday.",exHu:"Csütörtökön találkozunk."},
+{en:"Friday",hu:"Péntek",pron:"PAYN-tek",pos:"noun",level:"A1",cat:"Days",exEn:"Friday is the last workday.",exHu:"A péntek az utolsó munkanap."},
+{en:"Saturday",hu:"Szombat",pron:"SOM-baht",pos:"noun",level:"A1",cat:"Days",exEn:"Saturday is a day off.",exHu:"Szombat szabadnap."},
+{en:"Sunday",hu:"Vasárnap",pron:"VAH-shaar-nahp",pos:"noun",level:"A1",cat:"Days",exEn:"Sunday is a rest day.",exHu:"Vasárnap pihenőnap."},
+{en:"Today",hu:"Ma",pron:"mah",pos:"adverb",level:"A1",cat:"Days",exEn:"Today is Monday.",exHu:"Ma hétfő van."},
+{en:"Tomorrow",hu:"Holnap",pron:"HOL-nahp",pos:"adverb",level:"A1",cat:"Days",exEn:"See you tomorrow.",exHu:"Holnap találkozunk."},
+{en:"Yesterday",hu:"Tegnap",pron:"TEG-nahp",pos:"adverb",level:"A1",cat:"Days",exEn:"Yesterday was Sunday.",exHu:"Tegnap vasárnap volt."},
+{en:"Week",hu:"Hét",pron:"hayt",pos:"noun",level:"A1",cat:"Days",exEn:"This week is busy.",exHu:"Ez a hét elfoglalt."},
+{en:"Weekend",hu:"Hétvége",pron:"HAYT-vay-geh",pos:"noun",level:"A1",cat:"Days",exEn:"I rest on the weekend.",exHu:"A hétvégén pihenek."},
+{en:"January",hu:"Január",pron:"YAH-noo-aar",pos:"noun",level:"A1",cat:"Months",exEn:"January is cold.",exHu:"Január hideg."},
+{en:"February",hu:"Február",pron:"FEB-roo-aar",pos:"noun",level:"A1",cat:"Months",exEn:"February is short.",exHu:"Február rövid hónap."},
+{en:"March",hu:"Március",pron:"MAAR-tsee-oosh",pos:"noun",level:"A1",cat:"Months",exEn:"Spring starts in March.",exHu:"Márciusban kezdődik a tavasz."},
+{en:"April",hu:"Április",pron:"AHp-ree-leesh",pos:"noun",level:"A1",cat:"Months",exEn:"April showers.",exHu:"Áprilisi esők."},
+{en:"May",hu:"Május",pron:"MAH-yoosh",pos:"noun",level:"A1",cat:"Months",exEn:"May is warm.",exHu:"Május meleg."},
+{en:"June",hu:"Június",pron:"YOO-nee-oosh",pos:"noun",level:"A1",cat:"Months",exEn:"Summer begins in June.",exHu:"Júniusban kezdődik a nyár."},
+{en:"July",hu:"Július",pron:"YOO-lee-oosh",pos:"noun",level:"A1",cat:"Months",exEn:"July is hot.",exHu:"Július forró."},
+{en:"August",hu:"Augusztus",pron:"ah-GOOS-toos",pos:"noun",level:"A1",cat:"Months",exEn:"We vacation in August.",exHu:"Augusztusban szabadságra megyünk."},
+{en:"September",hu:"Szeptember",pron:"sep-TEM-ber",pos:"noun",level:"A1",cat:"Months",exEn:"School starts in September.",exHu:"Szeptemberben kezdődik az iskola."},
+{en:"October",hu:"Október",pron:"ok-TOH-ber",pos:"noun",level:"A1",cat:"Months",exEn:"October is autumn.",exHu:"Október az ősz."},
+{en:"November",hu:"November",pron:"no-VEM-ber",pos:"noun",level:"A1",cat:"Months",exEn:"November is grey.",exHu:"November szürke hónap."},
+{en:"December",hu:"December",pron:"deh-TsEM-ber",pos:"noun",level:"A1",cat:"Months",exEn:"Christmas is in December.",exHu:"Karácsony decemberben van."},
+{en:"Month",hu:"Hónap",pron:"HOH-nahp",pos:"noun",level:"A1",cat:"Months",exEn:"One month of work.",exHu:"Egy hónap munka."},
+{en:"Year",hu:"Év",pron:"ayv",pos:"noun",level:"A1",cat:"Months",exEn:"This year is good.",exHu:"Ez az év jó."},
+{en:"Mother",hu:"Anya",pron:"AH-nyah",pos:"noun",level:"A1",cat:"Family",exEn:"My mother is kind.",exHu:"Az anyám kedves."},
+{en:"Father",hu:"Apa",pron:"AH-pah",pos:"noun",level:"A1",cat:"Family",exEn:"My father works hard.",exHu:"Az apám keményen dolgozik."},
+{en:"Sister",hu:"Nővér",pron:"NUH-vayr",pos:"noun",level:"A1",cat:"Family",exEn:"My sister is older.",exHu:"A nővérem idősebb."},
+{en:"Brother",hu:"Fivér",pron:"FEE-vayr",pos:"noun",level:"A1",cat:"Family",exEn:"My brother is young.",exHu:"A fivérem fiatal."},
+{en:"Son",hu:"Fiú",pron:"FEE-oo",pos:"noun",level:"A1",cat:"Family",exEn:"My son is five years old.",exHu:"A fiam öt éves."},
+{en:"Daughter",hu:"Lány",pron:"laany",pos:"noun",level:"A1",cat:"Family",exEn:"My daughter is smart.",exHu:"A lányom okos."},
+{en:"Grandmother",hu:"Nagymama",pron:"NAHDJ-mah-mah",pos:"noun",level:"A1",cat:"Family",exEn:"Grandmother cooks well.",exHu:"A nagymama jól főz."},
+{en:"Grandfather",hu:"Nagyapa",pron:"NAHDJ-ah-pah",pos:"noun",level:"A1",cat:"Family",exEn:"Grandfather is retired.",exHu:"A nagyapa nyugdíjas."},
+{en:"Wife",hu:"Feleség",pron:"FEH-leh-shayg",pos:"noun",level:"A1",cat:"Family",exEn:"My wife is a doctor.",exHu:"A feleségem orvos."},
+{en:"Husband",hu:"Férj",pron:"fayrj",pos:"noun",level:"A1",cat:"Family",exEn:"Her husband works here.",exHu:"A férje itt dolgozik."},
+{en:"Child",hu:"Gyerek",pron:"DJEH-rek",pos:"noun",level:"A1",cat:"Family",exEn:"The child plays outside.",exHu:"A gyerek kint játszik."},
+{en:"Family",hu:"Család",pron:"CHAH-laad",pos:"noun",level:"A1",cat:"Family",exEn:"My family is big.",exHu:"A családom nagy."},
+{en:"Uncle",hu:"Nagybácsi",pron:"NAHDJ-baah-chee",pos:"noun",level:"A1",cat:"Family",exEn:"My uncle lives in Budapest.",exHu:"A nagybácsim Budapesten él."},
+{en:"Aunt",hu:"Nagynéni",pron:"NAHDJ-nay-nee",pos:"noun",level:"A1",cat:"Family",exEn:"My aunt cooks well.",exHu:"A nagynénim jól főz."},
+{en:"Where?",hu:"Hol?",pron:"hol",pos:"question",level:"A1",cat:"Basic Questions",exEn:"Where is the bathroom?",exHu:"Hol a fürdőszoba?"},
+{en:"When?",hu:"Mikor?",pron:"MEE-kor",pos:"question",level:"A1",cat:"Basic Questions",exEn:"When does work start?",exHu:"Mikor kezdődik a munka?"},
+{en:"What?",hu:"Mi?",pron:"mee",pos:"question",level:"A1",cat:"Basic Questions",exEn:"What is this?",exHu:"Mi ez?"},
+{en:"Who?",hu:"Ki?",pron:"kee",pos:"question",level:"A1",cat:"Basic Questions",exEn:"Who is that person?",exHu:"Ki az a személy?"},
+{en:"Why?",hu:"Miért?",pron:"MEE-ayrt",pos:"question",level:"A1",cat:"Basic Questions",exEn:"Why are you late?",exHu:"Miért késtél?"},
+{en:"How much?",hu:"Mennyibe kerül?",pron:"MEN-nyee-beh KEH-ruhl",pos:"question",level:"A1",cat:"Basic Questions",exEn:"How much does it cost?",exHu:"Mennyibe kerül?"},
+{en:"How many?",hu:"Hány?",pron:"haany",pos:"question",level:"A1",cat:"Basic Questions",exEn:"How many workers?",exHu:"Hány munkás van?"},
+{en:"Do you speak English?",hu:"Beszél angolul?",pron:"BEH-sayl AHN-go-lool",pos:"phrase",level:"A1",cat:"Basic Questions",exEn:"Do you speak English?",exHu:"Beszél angolul?"},
+{en:"I don't understand",hu:"Nem értem",pron:"nem AYR-tem",pos:"phrase",level:"A1",cat:"Basic Questions",exEn:"Sorry, I don't understand.",exHu:"Elnézést, nem értem."},
+{en:"Can you repeat?",hu:"Megismételheti?",pron:"MEG-ish-may-tel-heh-tee",pos:"phrase",level:"A1",cat:"Basic Questions",exEn:"Can you repeat slowly?",exHu:"Megismételheti lassan?"},
+{en:"I understand",hu:"Értem",pron:"AYR-tem",pos:"phrase",level:"A1",cat:"Basic Questions",exEn:"Yes, I understand now.",exHu:"Igen, most már értem."},
+{en:"To be",hu:"Lenni",pron:"LEN-nee",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"I want to be a doctor.",exHu:"Orvos szeretnék lenni."},
+{en:"To work",hu:"Dolgozni",pron:"DOL-goz-nee",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"I work every day.",exHu:"Minden nap dolgozom."},
+{en:"To eat",hu:"Enni",pron:"EN-nee",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"I eat lunch at noon.",exHu:"Ebédre eszem."},
+{en:"To drink",hu:"Inni",pron:"IN-nee",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"I drink water.",exHu:"Vizet iszom."},
+{en:"To sleep",hu:"Aludni",pron:"AH-lood-nee",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"I sleep eight hours.",exHu:"Nyolc órát alszom."},
+{en:"To go",hu:"Menni",pron:"MEN-nee",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"I go to work.",exHu:"Munkába megyek."},
+{en:"To come",hu:"Jönni",pron:"YUHN-nee",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"Please come here.",exHu:"Kérem jöjjön ide."},
+{en:"To speak",hu:"Beszélni",pron:"BEH-sayl-nee",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"I speak a little Hungarian.",exHu:"Egy kicsit beszélek magyarul."},
+{en:"To understand",hu:"Érteni",pron:"AYR-teh-nee",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"I understand the question.",exHu:"Értem a kérdést."},
+{en:"To buy",hu:"Venni",pron:"VEN-nee",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"I want to buy bread.",exHu:"Kenyeret akarok venni."},
+{en:"To give",hu:"Adni",pron:"AHD-nee",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"Please give me water.",exHu:"Kérem adjon vizet."},
+{en:"To need",hu:"Szükségem van",pron:"SUH-kshay-gem vahn",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"I need help.",exHu:"Segítségre van szükségem."},
+{en:"To want",hu:"Akarni",pron:"AH-kar-nee",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"I want water please.",exHu:"Vizet szeretnék kérem."},
+{en:"To see",hu:"Látni",pron:"LAAT-nee",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"I can see the sign.",exHu:"Látom a táblát."},
+{en:"To know",hu:"Tudni",pron:"TOOD-nee",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"I know this word.",exHu:"Tudom ezt a szót."},
+{en:"To live",hu:"Élni",pron:"AYL-nee",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"I live in Hungary.",exHu:"Magyarországon élek."},
+{en:"To stay",hu:"Maradni",pron:"MAH-rahd-nee",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"I stay here tonight.",exHu:"Ma éjjel itt maradok."},
+{en:"To help",hu:"Segíteni",pron:"SHEH-gee-teh-nee",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"Can you help me?",exHu:"Tud segíteni?"},
+{en:"To open",hu:"Kinyitni",pron:"KEE-nyeet-nee",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"Open the door please.",exHu:"Kérem nyissa ki az ajtót."},
+{en:"To close",hu:"Becsukni",pron:"BEH-chook-nee",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"Close the window.",exHu:"Csukja be az ablakot."},
+{en:"To start",hu:"Kezdeni",pron:"KEZ-deh-nee",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"Start the machine.",exHu:"Indítsa el a gépet."},
+{en:"To stop",hu:"Megállni",pron:"MEG-aahl-nee",pos:"verb",level:"A1",cat:"Common Verbs",exEn:"Stop here.",exHu:"Álljon meg itt."},
+{en:"Water",hu:"Víz",pron:"veez",pos:"noun",level:"A1",cat:"Food",exEn:"I need water please.",exHu:"Vizet kérek."},
+{en:"Bread",hu:"Kenyér",pron:"KEH-nyayr",pos:"noun",level:"A1",cat:"Food",exEn:"Fresh bread please.",exHu:"Friss kenyeret kérek."},
+{en:"Milk",hu:"Tej",pron:"tey",pos:"noun",level:"A1",cat:"Food",exEn:"I drink milk every morning.",exHu:"Minden reggel tejet iszom."},
+{en:"Egg",hu:"Tojás",pron:"TOH-yaash",pos:"noun",level:"A1",cat:"Food",exEn:"I want two eggs.",exHu:"Két tojást kérek."},
+{en:"Meat",hu:"Hús",pron:"hoosh",pos:"noun",level:"A1",cat:"Food",exEn:"This meat is fresh.",exHu:"Ez a hús friss."},
+{en:"Chicken",hu:"Csirke",pron:"CHEER-keh",pos:"noun",level:"A1",cat:"Food",exEn:"Grilled chicken please.",exHu:"Sült csirkét kérek."},
+{en:"Fish",hu:"Hal",pron:"hahl",pos:"noun",level:"A1",cat:"Food",exEn:"I eat fish on Fridays.",exHu:"Pénteken halat eszem."},
+{en:"Rice",hu:"Rizs",pron:"reezh",pos:"noun",level:"A1",cat:"Food",exEn:"Rice with chicken.",exHu:"Rizs csirkével."},
+{en:"Soup",hu:"Leves",pron:"LEH-vesh",pos:"noun",level:"A1",cat:"Food",exEn:"Hot soup please.",exHu:"Meleg levest kérek."},
+{en:"Coffee",hu:"Kávé",pron:"KAH-vay",pos:"noun",level:"A1",cat:"Food",exEn:"A black coffee please.",exHu:"Egy fekete kávét kérek."},
+{en:"Tea",hu:"Tea",pron:"TEH-ah",pos:"noun",level:"A1",cat:"Food",exEn:"Hot tea with lemon.",exHu:"Forró tea citrommal."},
+{en:"Apple",hu:"Alma",pron:"AHL-mah",pos:"noun",level:"A1",cat:"Food",exEn:"A red apple.",exHu:"Egy piros alma."},
+{en:"Potato",hu:"Burgonya",pron:"BOOR-gon-yah",pos:"noun",level:"A1",cat:"Food",exEn:"Boiled potato with butter.",exHu:"Főtt burgonya vajjal."},
+{en:"Tomato",hu:"Paradicsom",pron:"PAH-rah-dee-chom",pos:"noun",level:"A1",cat:"Food",exEn:"Fresh tomato salad.",exHu:"Friss paradicsomsaláta."},
+{en:"Salt",hu:"Só",pron:"shoh",pos:"noun",level:"A1",cat:"Food",exEn:"Pass the salt please.",exHu:"Kérem adja a sót."},
+{en:"Sugar",hu:"Cukor",pron:"TSOO-kor",pos:"noun",level:"A1",cat:"Food",exEn:"No sugar please.",exHu:"Cukor nélkül kérem."},
+{en:"Lunch",hu:"Ebéd",pron:"EH-bayd",pos:"noun",level:"A1",cat:"Food",exEn:"Lunch is at noon.",exHu:"Az ebéd délben van."},
+{en:"Dinner",hu:"Vacsora",pron:"VAH-cho-rah",pos:"noun",level:"A1",cat:"Food",exEn:"Dinner is ready.",exHu:"Kész a vacsora."},
+{en:"Breakfast",hu:"Reggeli",pron:"REG-geh-lee",pos:"noun",level:"A1",cat:"Food",exEn:"Breakfast before work.",exHu:"Reggeli munka előtt."},
+{en:"Juice",hu:"Gyümölcslé",pron:"DJUH-muhlch-lay",pos:"noun",level:"A1",cat:"Food",exEn:"Orange juice please.",exHu:"Narancslevet kérek."},
+{en:"Left",hu:"Bal",pron:"bahl",pos:"noun",level:"A1",cat:"Directions",exEn:"Turn left here.",exHu:"Forduljon balra."},
+{en:"Right",hu:"Jobb",pron:"yob",pos:"noun",level:"A1",cat:"Directions",exEn:"The office is on the right.",exHu:"Az iroda jobb oldalon van."},
+{en:"Straight ahead",hu:"Egyenesen előre",pron:"EH-djeh-neh-shen EL-uh-reh",pos:"phrase",level:"A1",cat:"Directions",exEn:"Go straight ahead.",exHu:"Menjen egyenesen előre."},
+{en:"Near",hu:"Közel",pron:"KUH-zel",pos:"adverb",level:"A1",cat:"Directions",exEn:"The shop is near.",exHu:"A bolt közel van."},
+{en:"Far",hu:"Messze",pron:"MES-seh",pos:"adverb",level:"A1",cat:"Directions",exEn:"The hospital is far.",exHu:"A kórház messze van."},
+{en:"Street",hu:"Utca",pron:"OOT-tsah",pos:"noun",level:"A1",cat:"Directions",exEn:"What street is this?",exHu:"Ez melyik utca?"},
+{en:"Corner",hu:"Sarok",pron:"SHAH-rok",pos:"noun",level:"A1",cat:"Directions",exEn:"Turn at the corner.",exHu:"Forduljon a saroknál."},
+{en:"Road",hu:"Út",pron:"oot",pos:"noun",level:"A1",cat:"Directions",exEn:"The road is closed.",exHu:"Az út le van zárva."},
+{en:"Entrance",hu:"Bejárat",pron:"BEH-yaa-raht",pos:"noun",level:"A1",cat:"Directions",exEn:"The entrance is here.",exHu:"A bejárat itt van."},
+{en:"Exit",hu:"Kijárat",pron:"KEE-yaa-raht",pos:"noun",level:"A1",cat:"Directions",exEn:"Where is the exit?",exHu:"Hol a kijárat?"},
+{en:"Big",hu:"Nagy",pron:"nahdj",pos:"adjective",level:"A1",cat:"Adjectives",exEn:"A big factory.",exHu:"Egy nagy gyár."},
+{en:"Small",hu:"Kicsi",pron:"KEE-chee",pos:"adjective",level:"A1",cat:"Adjectives",exEn:"A small room.",exHu:"Egy kicsi szoba."},
+{en:"Hot",hu:"Forró",pron:"FOR-roh",pos:"adjective",level:"A1",cat:"Adjectives",exEn:"Hot water please.",exHu:"Forró vizet kérek."},
+{en:"Cold",hu:"Hideg",pron:"HEE-deg",pos:"adjective",level:"A1",cat:"Adjectives",exEn:"Cold weather today.",exHu:"Hideg az idő ma."},
+{en:"Good",hu:"Jó",pron:"yoh",pos:"adjective",level:"A1",cat:"Adjectives",exEn:"This is good.",exHu:"Ez jó."},
+{en:"Bad",hu:"Rossz",pron:"ros",pos:"adjective",level:"A1",cat:"Adjectives",exEn:"Bad news.",exHu:"Rossz hír."},
+{en:"New",hu:"Új",pron:"ooy",pos:"adjective",level:"A1",cat:"Adjectives",exEn:"A new job.",exHu:"Egy új állás."},
+{en:"Old",hu:"Régi",pron:"RAY-gee",pos:"adjective",level:"A1",cat:"Adjectives",exEn:"An old building.",exHu:"Egy régi épület."},
+{en:"Fast",hu:"Gyors",pron:"djorsh",pos:"adjective",level:"A1",cat:"Adjectives",exEn:"A fast worker.",exHu:"Egy gyors munkás."},
+{en:"Slow",hu:"Lassú",pron:"LAHS-shoo",pos:"adjective",level:"A1",cat:"Adjectives",exEn:"Drive slowly.",exHu:"Lassan vezessen."},
+{en:"Clean",hu:"Tiszta",pron:"TEES-tah",pos:"adjective",level:"A1",cat:"Adjectives",exEn:"Keep it clean.",exHu:"Tartsa tisztán."},
+{en:"Dirty",hu:"Piszkos",pron:"PEES-kosh",pos:"adjective",level:"A1",cat:"Adjectives",exEn:"The floor is dirty.",exHu:"A padló piszkos."},
+{en:"Full",hu:"Tele",pron:"TEH-leh",pos:"adjective",level:"A1",cat:"Adjectives",exEn:"The bus is full.",exHu:"A busz tele van."},
+{en:"Empty",hu:"Üres",pron:"UH-resh",pos:"adjective",level:"A1",cat:"Adjectives",exEn:"The room is empty.",exHu:"A szoba üres."},
+{en:"Open",hu:"Nyitva",pron:"NYEET-vah",pos:"adjective",level:"A1",cat:"Adjectives",exEn:"The shop is open.",exHu:"A bolt nyitva van."},
+{en:"Closed",hu:"Zárva",pron:"ZAAR-vah",pos:"adjective",level:"A1",cat:"Adjectives",exEn:"The office is closed.",exHu:"Az iroda zárva van."},
+{en:"Allowed",hu:"Szabad",pron:"SAH-bahd",pos:"adjective",level:"A2",cat:"Adjectives",exEn:"Is smoking allowed?",exHu:"Szabad dohányozni?"},
+{en:"Forbidden",hu:"Tilos",pron:"TEE-losh",pos:"adjective",level:"A2",cat:"Adjectives",exEn:"Entry is forbidden.",exHu:"A belépés tilos."},
+{en:"Important",hu:"Fontos",pron:"FON-tosh",pos:"adjective",level:"A2",cat:"Adjectives",exEn:"This is very important.",exHu:"Ez nagyon fontos."},
+{en:"Difficult",hu:"Nehéz",pron:"NEH-hayz",pos:"adjective",level:"A2",cat:"Adjectives",exEn:"The work is difficult.",exHu:"A munka nehéz."},
+{en:"Easy",hu:"Könnyű",pron:"KUH-nyuh",pos:"adjective",level:"A2",cat:"Adjectives",exEn:"An easy task.",exHu:"Egy könnyű feladat."},
+{en:"Careful",hu:"Óvatos",pron:"OH-vah-tosh",pos:"adjective",level:"A2",cat:"Adjectives",exEn:"Be careful with the machine.",exHu:"Legyen óvatos a géppel."},
+{en:"Dangerous",hu:"Veszélyes",pron:"VEH-say-yesh",pos:"adjective",level:"B1",cat:"Adjectives",exEn:"Dangerous area.",exHu:"Veszélyes terület."},
+{en:"Safe",hu:"Biztonságos",pron:"BEEZ-ton-shaa-gosh",pos:"adjective",level:"B1",cat:"Adjectives",exEn:"The equipment is safe.",exHu:"A felszerelés biztonságos."},
+{en:"Responsible",hu:"Felelős",pron:"FEH-leh-luhsh",pos:"adjective",level:"B1",cat:"Adjectives",exEn:"Be responsible.",exHu:"Legyen felelős."},
+{en:"Shop",hu:"Bolt",pron:"bolt",pos:"noun",level:"A2",cat:"Shopping",exEn:"The shop opens at eight.",exHu:"A bolt nyolckor nyit."},
+{en:"Market",hu:"Piac",pron:"PEE-ahts",pos:"noun",level:"A2",cat:"Shopping",exEn:"I buy vegetables at the market.",exHu:"A piacon veszek zöldséget."},
+{en:"Price",hu:"Ár",pron:"aar",pos:"noun",level:"A2",cat:"Shopping",exEn:"What is the price?",exHu:"Mi az ár?"},
+{en:"Expensive",hu:"Drága",pron:"DRAA-gah",pos:"adjective",level:"A2",cat:"Shopping",exEn:"This is too expensive.",exHu:"Ez túl drága."},
+{en:"Cheap",hu:"Olcsó",pron:"OL-choh",pos:"adjective",level:"A2",cat:"Shopping",exEn:"This is cheap and good.",exHu:"Ez olcsó és jó."},
+{en:"Receipt",hu:"Nyugta",pron:"NYOOG-tah",pos:"noun",level:"A2",cat:"Shopping",exEn:"Can I have a receipt?",exHu:"Kaphatok nyugtát?"},
+{en:"Cash",hu:"Készpénz",pron:"KAYS-paynz",pos:"noun",level:"A2",cat:"Shopping",exEn:"I pay in cash.",exHu:"Készpénzzel fizetek."},
+{en:"Card payment",hu:"Kártyás fizetés",pron:"KAAR-tyash FEE-zeh-taysh",pos:"noun",level:"A2",cat:"Shopping",exEn:"Can I pay by card?",exHu:"Fizethetek kártyával?"},
+{en:"Discount",hu:"Kedvezmény",pron:"KED-vez-mayny",pos:"noun",level:"A2",cat:"Shopping",exEn:"Is there a discount?",exHu:"Van kedvezmény?"},
+{en:"Clothes",hu:"Ruha",pron:"ROO-hah",pos:"noun",level:"A2",cat:"Shopping",exEn:"I need new clothes.",exHu:"Új ruhára van szükségem."},
+{en:"Shoes",hu:"Cipő",pron:"TSEE-puh",pos:"noun",level:"A2",cat:"Shopping",exEn:"Black work shoes.",exHu:"Fekete munkacipő."},
+{en:"Change",hu:"Visszajáró",pron:"VEES-sah-yaa-roh",pos:"noun",level:"A2",cat:"Shopping",exEn:"Here is your change.",exHu:"Tessék a visszajáró."},
+{en:"Cashier",hu:"Pénztáros",pron:"PAYNZ-taa-rosh",pos:"noun",level:"A2",cat:"Shopping",exEn:"The cashier is busy.",exHu:"A pénztáros elfoglalt."},
+{en:"Supermarket",hu:"Szupermarket",pron:"SOO-per-mar-ket",pos:"noun",level:"A2",cat:"Shopping",exEn:"The supermarket is open.",exHu:"A szupermarket nyitva van."},
+{en:"To pay",hu:"Fizetni",pron:"FEE-zet-nee",pos:"verb",level:"A2",cat:"Shopping",exEn:"I want to pay now.",exHu:"Most szeretnék fizetni."},
+{en:"Restaurant",hu:"Étterem",pron:"AYT-teh-rem",pos:"noun",level:"A2",cat:"Restaurant",exEn:"The restaurant is good.",exHu:"Az étterem jó."},
+{en:"Menu",hu:"Étlap",pron:"AYT-lahp",pos:"noun",level:"A2",cat:"Restaurant",exEn:"Can I see the menu?",exHu:"Láthatom az étlapot?"},
+{en:"Waiter",hu:"Pincér",pron:"PEEN-tsayr",pos:"noun",level:"A2",cat:"Restaurant",exEn:"Waiter, the bill please.",exHu:"Pincér, a számlát kérem."},
+{en:"Bill",hu:"Számla",pron:"SAHM-lah",pos:"noun",level:"A2",cat:"Restaurant",exEn:"The bill please.",exHu:"A számlát kérem."},
+{en:"Table",hu:"Asztal",pron:"AHS-tahl",pos:"noun",level:"A2",cat:"Restaurant",exEn:"A table for four please.",exHu:"Egy asztal négyre kérem."},
+{en:"Main course",hu:"Főétel",pron:"FUH-ay-tel",pos:"noun",level:"A2",cat:"Restaurant",exEn:"What is today's main course?",exHu:"Mi a mai főétel?"},
+{en:"Dessert",hu:"Desszert",pron:"DES-sert",pos:"noun",level:"A2",cat:"Restaurant",exEn:"Do you want dessert?",exHu:"Kér desszertet?"},
+{en:"Vegetarian",hu:"Vegetáriánus",pron:"VEH-geh-taa-ree-aa-noosh",pos:"adjective",level:"A2",cat:"Restaurant",exEn:"Do you have vegetarian food?",exHu:"Van vegetáriánus étel?"},
+{en:"Delicious",hu:"Finom",pron:"FEE-nom",pos:"adjective",level:"A2",cat:"Restaurant",exEn:"This is delicious!",exHu:"Ez nagyon finom!"},
+{en:"Allergy",hu:"Allergia",pron:"AHL-ler-gee-ah",pos:"noun",level:"A2",cat:"Restaurant",exEn:"I have a food allergy.",exHu:"Étel allergiám van."},
+{en:"Reservation",hu:"Foglalás",pron:"FOG-lah-laash",pos:"noun",level:"A2",cat:"Restaurant",exEn:"I have a reservation.",exHu:"Foglalásam van."},
+{en:"Bus",hu:"Busz",pron:"boos",pos:"noun",level:"A2",cat:"Transportation",exEn:"The bus is late.",exHu:"A busz késik."},
+{en:"Train",hu:"Vonat",pron:"VOH-naht",pos:"noun",level:"A2",cat:"Transportation",exEn:"The train to Budapest.",exHu:"A Budapest felé tartó vonat."},
+{en:"Ticket",hu:"Jegy",pron:"yedj",pos:"noun",level:"A2",cat:"Transportation",exEn:"One ticket please.",exHu:"Egy jegyet kérek."},
+{en:"Station",hu:"Állomás",pron:"AHL-loh-maash",pos:"noun",level:"A2",cat:"Transportation",exEn:"The train station is near.",exHu:"A vasútállomás közel van."},
+{en:"Taxi",hu:"Taxi",pron:"TAHK-see",pos:"noun",level:"A2",cat:"Transportation",exEn:"Call a taxi please.",exHu:"Kérem hívjon taxit."},
+{en:"Car",hu:"Autó",pron:"AH-oo-toh",pos:"noun",level:"A2",cat:"Transportation",exEn:"The car is parked.",exHu:"Az autó parkolva van."},
+{en:"Airport",hu:"Repülőtér",pron:"REH-puh-luh-tayr",pos:"noun",level:"A2",cat:"Transportation",exEn:"The airport is busy.",exHu:"A repülőtér zsúfolt."},
+{en:"Bus stop",hu:"Buszmegálló",pron:"BOOS-meg-aahl-loh",pos:"noun",level:"A2",cat:"Transportation",exEn:"Where is the bus stop?",exHu:"Hol a buszmegálló?"},
+{en:"Departure",hu:"Indulás",pron:"EEN-doo-laash",pos:"noun",level:"A2",cat:"Transportation",exEn:"What time is the departure?",exHu:"Mikor az indulás?"},
+{en:"Arrival",hu:"Érkezés",pron:"AYR-keh-zaysh",pos:"noun",level:"A2",cat:"Transportation",exEn:"The arrival is delayed.",exHu:"Az érkezés késik."},
+{en:"Platform",hu:"Peron",pron:"PEH-ron",pos:"noun",level:"A2",cat:"Transportation",exEn:"Which platform?",exHu:"Melyik peron?"},
+{en:"Driver",hu:"Sofőr",pron:"SHOH-fuhr",pos:"noun",level:"A2",cat:"Transportation",exEn:"The bus driver.",exHu:"A busz sofőrje."},
+{en:"Timetable",hu:"Menetrend",pron:"MEH-net-rend",pos:"noun",level:"A2",cat:"Transportation",exEn:"Check the timetable.",exHu:"Nézze meg a menetrendet."},
+{en:"House",hu:"Ház",pron:"haaz",pos:"noun",level:"A2",cat:"Housing",exEn:"A big house with a garden.",exHu:"Egy nagy ház kerttel."},
+{en:"Apartment",hu:"Lakás",pron:"LAH-kaash",pos:"noun",level:"A2",cat:"Housing",exEn:"I rent an apartment.",exHu:"Lakást bérlek."},
+{en:"Room",hu:"Szoba",pron:"SOH-bah",pos:"noun",level:"A2",cat:"Housing",exEn:"My room is small.",exHu:"A szobám kicsi."},
+{en:"Kitchen",hu:"Konyha",pron:"KOHN-yah",pos:"noun",level:"A2",cat:"Housing",exEn:"The kitchen is clean.",exHu:"A konyha tiszta."},
+{en:"Bathroom",hu:"Fürdőszoba",pron:"FUHR-duh-so-bah",pos:"noun",level:"A2",cat:"Housing",exEn:"Where is the bathroom?",exHu:"Hol a fürdőszoba?"},
+{en:"Bedroom",hu:"Hálószoba",pron:"HAA-loh-so-bah",pos:"noun",level:"A2",cat:"Housing",exEn:"The bedroom is quiet.",exHu:"A hálószoba csendes."},
+{en:"Living room",hu:"Nappali",pron:"NAHP-pah-lee",pos:"noun",level:"A2",cat:"Housing",exEn:"We sit in the living room.",exHu:"A nappaliban ülünk."},
+{en:"Rent",hu:"Bérleti díj",pron:"BAYR-leh-tee deey",pos:"noun",level:"A2",cat:"Housing",exEn:"The rent is high.",exHu:"A bérleti díj magas."},
+{en:"Landlord",hu:"Bérbeadó",pron:"BAYR-beh-ah-doh",pos:"noun",level:"A2",cat:"Housing",exEn:"Call the landlord.",exHu:"Hívja a bérbeadót."},
+{en:"Key",hu:"Kulcs",pron:"koolch",pos:"noun",level:"A2",cat:"Housing",exEn:"I lost my key.",exHu:"Elvesztettem a kulcsomat."},
+{en:"Electricity",hu:"Villany",pron:"VEE-lahn-y",pos:"noun",level:"A2",cat:"Housing",exEn:"The electricity bill is high.",exHu:"A villanyszámla magas."},
+{en:"Heating",hu:"Fűtés",pron:"FUH-taysh",pos:"noun",level:"A2",cat:"Housing",exEn:"The heating is broken.",exHu:"A fűtés elromlott."},
+{en:"Bed",hu:"Ágy",pron:"aadj",pos:"noun",level:"A2",cat:"Housing",exEn:"The bed is comfortable.",exHu:"Az ágy kényelmes."},
+{en:"Work",hu:"Munka",pron:"MOON-kah",pos:"noun",level:"A2",cat:"Work",exEn:"My work starts at six.",exHu:"A munkám hatkor kezdődik."},
+{en:"Job",hu:"Állás",pron:"AHL-laash",pos:"noun",level:"A2",cat:"Work",exEn:"I have a good job.",exHu:"Jó állásom van."},
+{en:"Salary",hu:"Fizetés",pron:"FEE-zeh-taysh",pos:"noun",level:"A2",cat:"Work",exEn:"The salary comes on Friday.",exHu:"A fizetés pénteken jön."},
+{en:"Contract",hu:"Szerződés",pron:"SAIR-zuh-daysh",pos:"noun",level:"A2",cat:"Work",exEn:"Sign the contract.",exHu:"Írja alá a szerződést."},
+{en:"Boss",hu:"Főnök",pron:"FUH-nuhk",pos:"noun",level:"A2",cat:"Work",exEn:"The boss is strict.",exHu:"A főnök szigorú."},
+{en:"Colleague",hu:"Kolléga",pron:"KOL-lay-gah",pos:"noun",level:"A2",cat:"Work",exEn:"My colleague is helpful.",exHu:"A kollégám segítőkész."},
+{en:"Office",hu:"Iroda",pron:"EE-ro-dah",pos:"noun",level:"A2",cat:"Work",exEn:"The office is on the third floor.",exHu:"Az iroda a harmadik emeleten van."},
+{en:"Meeting",hu:"Értekezlet",pron:"AYR-teh-kez-let",pos:"noun",level:"A2",cat:"Work",exEn:"We have a meeting at ten.",exHu:"Tíz órakor értekezletünk van."},
+{en:"Break",hu:"Szünet",pron:"SYU-net",pos:"noun",level:"A2",cat:"Work",exEn:"Lunch break at noon.",exHu:"Ebédszünet délben."},
+{en:"Overtime",hu:"Túlóra",pron:"TOOL-oh-rah",pos:"noun",level:"A2",cat:"Work",exEn:"I work overtime today.",exHu:"Ma túlórázok."},
+{en:"Sick leave",hu:"Betegszabadság",pron:"BEH-teg-sah-baht-shaag",pos:"noun",level:"A2",cat:"Work",exEn:"He is on sick leave.",exHu:"Betegszabadságon van."},
+{en:"Holiday",hu:"Szabadság",pron:"SAH-baht-shaag",pos:"noun",level:"A2",cat:"Work",exEn:"I have ten days holiday.",exHu:"Tíz nap szabadságom van."},
+{en:"Shift",hu:"Műszak",pron:"MUH-sahk",pos:"noun",level:"A2",cat:"Work",exEn:"The morning shift starts at six.",exHu:"A reggeli műszak hatkor kezdődik."},
+{en:"Factory",hu:"Gyár",pron:"djaar",pos:"noun",level:"A2",cat:"Work",exEn:"I work at the factory.",exHu:"A gyárban dolgozom."},
+{en:"Now",hu:"Most",pron:"mosht",pos:"adverb",level:"A2",cat:"Time",exEn:"Come here now.",exHu:"Jöjjön ide most."},
+{en:"Later",hu:"Később",pron:"KAY-shuhb",pos:"adverb",level:"A2",cat:"Time",exEn:"I will do it later.",exHu:"Majd később csinálom."},
+{en:"Early",hu:"Korán",pron:"KOH-raan",pos:"adverb",level:"A2",cat:"Time",exEn:"Wake up early.",exHu:"Ébredj fel korán."},
+{en:"Late",hu:"Késő",pron:"KAY-shuh",pos:"adjective",level:"A2",cat:"Time",exEn:"Don't be late.",exHu:"Ne késsél."},
+{en:"Hour",hu:"Óra",pron:"OH-rah",pos:"noun",level:"A2",cat:"Time",exEn:"One hour left.",exHu:"Egy óra van hátra."},
+{en:"Minute",hu:"Perc",pron:"perts",pos:"noun",level:"A2",cat:"Time",exEn:"Five minutes please.",exHu:"Öt percet kérek."},
+{en:"Always",hu:"Mindig",pron:"MEEN-deeg",pos:"adverb",level:"A2",cat:"Time",exEn:"I always arrive on time.",exHu:"Mindig időben érkezem."},
+{en:"Never",hu:"Soha",pron:"SOH-hah",pos:"adverb",level:"A2",cat:"Time",exEn:"I never arrive late.",exHu:"Soha nem késem."},
+{en:"Sometimes",hu:"Néha",pron:"NAY-hah",pos:"adverb",level:"A2",cat:"Time",exEn:"Sometimes I work weekends.",exHu:"Néha hétvégén is dolgozom."},
+{en:"Often",hu:"Gyakran",pron:"DJAHK-rahn",pos:"adverb",level:"A2",cat:"Time",exEn:"I often work nights.",exHu:"Gyakran éjszaka dolgozom."},
+{en:"Wake up",hu:"Ébredni",pron:"AY-bred-nee",pos:"verb",level:"A2",cat:"Daily Activities",exEn:"I wake up at five.",exHu:"Ötkor ébredek."},
+{en:"Shower",hu:"Zuhanyozni",pron:"ZOO-hah-nyoz-nee",pos:"verb",level:"A2",cat:"Daily Activities",exEn:"I shower in the morning.",exHu:"Reggel zuhanyozom."},
+{en:"Commute",hu:"Ingázni",pron:"EEN-gaz-nee",pos:"verb",level:"A2",cat:"Daily Activities",exEn:"I commute by bus.",exHu:"Busszal ingázok."},
+{en:"Clock in",hu:"Bejelentkezni",pron:"BEH-yeh-lent-kez-nee",pos:"verb",level:"A2",cat:"Daily Activities",exEn:"Clock in when you arrive.",exHu:"Érkezéskor jelentkezzen be."},
+{en:"Clock out",hu:"Kijelentkezni",pron:"KEE-yeh-lent-kez-nee",pos:"verb",level:"A2",cat:"Daily Activities",exEn:"Don't forget to clock out.",exHu:"Ne felejtsen el kijelentkezni."},
+{en:"Rest",hu:"Pihenni",pron:"PEE-hen-nee",pos:"verb",level:"A2",cat:"Daily Activities",exEn:"Rest during the break.",exHu:"Pihenjen a szünetben."},
+{en:"Cook",hu:"Főzni",pron:"FUH-znee",pos:"verb",level:"A2",cat:"Daily Activities",exEn:"I cook dinner at home.",exHu:"Otthon főzöm a vacsorát."},
+{en:"Clean up",hu:"Takarítani",pron:"TAH-kah-ree-tah-nee",pos:"verb",level:"A2",cat:"Daily Activities",exEn:"Clean your workspace.",exHu:"Takarítsa a munkaterét."},
+{en:"Exercise",hu:"Edzeni",pron:"ED-zeh-nee",pos:"verb",level:"A2",cat:"Daily Activities",exEn:"I exercise after work.",exHu:"Munka után edzek."},
+{en:"Doctor",hu:"Orvos",pron:"OR-vosh",pos:"noun",level:"B1",cat:"Healthcare",exEn:"I need to see a doctor.",exHu:"Orvoshoz kell mennem."},
+{en:"Hospital",hu:"Kórház",pron:"KOR-haaz",pos:"noun",level:"B1",cat:"Healthcare",exEn:"The hospital is open.",exHu:"A kórház nyitva van."},
+{en:"Medicine",hu:"Gyógyszer",pron:"DJODJ-ser",pos:"noun",level:"B1",cat:"Healthcare",exEn:"I take medicine daily.",exHu:"Naponta szedem a gyógyszert."},
+{en:"Pharmacy",hu:"Gyógyszertár",pron:"DJODJ-ser-taar",pos:"noun",level:"B1",cat:"Healthcare",exEn:"Where is the pharmacy?",exHu:"Hol a gyógyszertár?"},
+{en:"Pain",hu:"Fájdalom",pron:"FAA-y-dah-lom",pos:"noun",level:"B1",cat:"Healthcare",exEn:"I have pain in my back.",exHu:"Fájdalmam van a hátamban."},
+{en:"Headache",hu:"Fejfájás",pron:"FEY-faa-yaash",pos:"noun",level:"B1",cat:"Healthcare",exEn:"I have a headache.",exHu:"Fejfájásom van."},
+{en:"Fever",hu:"Láz",pron:"laaz",pos:"noun",level:"B1",cat:"Healthcare",exEn:"The child has a fever.",exHu:"A gyereknek láza van."},
+{en:"Prescription",hu:"Vény",pron:"vayny",pos:"noun",level:"B1",cat:"Healthcare",exEn:"I need a prescription.",exHu:"Vényre van szükségem."},
+{en:"Insurance",hu:"Biztosítás",pron:"BEEZ-toh-shee-taash",pos:"noun",level:"B1",cat:"Healthcare",exEn:"Do you have insurance?",exHu:"Van biztosítása?"},
+{en:"Appointment",hu:"Időpont",pron:"EE-duh-pont",pos:"noun",level:"B1",cat:"Healthcare",exEn:"I have a doctor's appointment.",exHu:"Orvosnál van időpontom."},
+{en:"Nurse",hu:"Ápoló",pron:"AH-poh-loh",pos:"noun",level:"B1",cat:"Healthcare",exEn:"The nurse is helpful.",exHu:"Az ápoló segítőkész."},
+{en:"Emergency",hu:"Vészhelyzet",pron:"VAYZ-hey-zet",pos:"noun",level:"B1",cat:"Healthcare",exEn:"This is an emergency.",exHu:"Ez vészhelyzet."},
+{en:"Ambulance",hu:"Mentő",pron:"MEN-tuh",pos:"noun",level:"B1",cat:"Healthcare",exEn:"Call an ambulance!",exHu:"Hívjon mentőt!"},
+{en:"Blood pressure",hu:"Vérnyomás",pron:"VAYR-nyo-maash",pos:"noun",level:"B1",cat:"Healthcare",exEn:"My blood pressure is high.",exHu:"Magas a vérnyomásom."},
+{en:"Allergic",hu:"Allergiás",pron:"AHL-ler-gee-aash",pos:"adjective",level:"B1",cat:"Healthcare",exEn:"I am allergic to penicillin.",exHu:"Allergiás vagyok a penicillinre."},
+{en:"Bank",hu:"Bank",pron:"bahnk",pos:"noun",level:"B1",cat:"Banking",exEn:"I go to the bank.",exHu:"Bankba megyek."},
+{en:"Account",hu:"Bankszámla",pron:"BAHNK-sahm-lah",pos:"noun",level:"B1",cat:"Banking",exEn:"Open a bank account.",exHu:"Nyisson bankszámlát."},
+{en:"Transfer",hu:"Átutalás",pron:"AH-too-tah-laash",pos:"noun",level:"B1",cat:"Banking",exEn:"Send a bank transfer.",exHu:"Küldjön átutalást."},
+{en:"Withdrawal",hu:"Pénzfelvétel",pron:"PAYNZ-fel-vay-tel",pos:"noun",level:"B1",cat:"Banking",exEn:"ATM withdrawal.",exHu:"ATM-es pénzfelvétel."},
+{en:"Deposit",hu:"Befizetés",pron:"BEH-fee-zeh-taysh",pos:"noun",level:"B1",cat:"Banking",exEn:"I make a deposit.",exHu:"Befizetek."},
+{en:"Loan",hu:"Hitel",pron:"HEE-tel",pos:"noun",level:"B1",cat:"Banking",exEn:"I need a loan.",exHu:"Hitelre van szükségem."},
+{en:"Exchange rate",hu:"Árfolyam",pron:"AOR-foh-lyahm",pos:"noun",level:"B1",cat:"Banking",exEn:"What is the exchange rate?",exHu:"Mi az árfolyam?"},
+{en:"Forint",hu:"Forint",pron:"FOH-reent",pos:"noun",level:"B1",cat:"Banking",exEn:"The currency is forint.",exHu:"A pénznem a forint."},
+{en:"ATM",hu:"Bankautomata",pron:"BAHNK-ah-oo-toh-mah-tah",pos:"noun",level:"B1",cat:"Banking",exEn:"Where is the ATM?",exHu:"Hol van a bankautomata?"},
+{en:"PIN code",hu:"PIN-kód",pron:"PEEN-kohd",pos:"noun",level:"B1",cat:"Banking",exEn:"Enter your PIN.",exHu:"Adja meg a PIN-kódját."},
+{en:"Phone number",hu:"Telefonszám",pron:"TEH-leh-fon-sahm",pos:"noun",level:"B1",cat:"Telephone",exEn:"What is your phone number?",exHu:"Mi a telefonszáma?"},
+{en:"To call",hu:"Hívni",pron:"HEEV-nee",pos:"verb",level:"B1",cat:"Telephone",exEn:"I will call you later.",exHu:"Majd hívom."},
+{en:"Voicemail",hu:"Hangposta",pron:"HAHNG-posh-tah",pos:"noun",level:"B1",cat:"Telephone",exEn:"Check your voicemail.",exHu:"Nézze a hangpostáját."},
+{en:"Busy line",hu:"Foglalt vonal",pron:"FOG-lahlt VOH-nahl",pos:"phrase",level:"B1",cat:"Telephone",exEn:"The line is busy.",exHu:"A vonal foglalt."},
+{en:"Text message",hu:"SMS",pron:"ES-em-esh",pos:"noun",level:"B1",cat:"Telephone",exEn:"Send me a text.",exHu:"Küldjön SMS-t."},
+{en:"Internet",hu:"Internet",pron:"EEN-ter-net",pos:"noun",level:"B1",cat:"Telephone",exEn:"Is there internet here?",exHu:"Van itt internet?"},
+{en:"Problem",hu:"Probléma",pron:"PROB-lay-mah",pos:"noun",level:"B1",cat:"Problem Solving",exEn:"There is a problem.",exHu:"Probléma van."},
+{en:"Solution",hu:"Megoldás",pron:"MEG-ol-daash",pos:"noun",level:"B1",cat:"Problem Solving",exEn:"We need a solution.",exHu:"Megoldásra van szükség."},
+{en:"Complaint",hu:"Panasz",pron:"PAH-nahs",pos:"noun",level:"B1",cat:"Problem Solving",exEn:"I have a complaint.",exHu:"Panaszom van."},
+{en:"Broken",hu:"Törött",pron:"TUH-ruht",pos:"adjective",level:"B1",cat:"Problem Solving",exEn:"The machine is broken.",exHu:"A gép törött."},
+{en:"Repair",hu:"Javítás",pron:"YAH-vee-taash",pos:"noun",level:"B1",cat:"Problem Solving",exEn:"The machine needs repair.",exHu:"A gép javításra szorul."},
+{en:"Report",hu:"Jelentés",pron:"YEH-len-taysh",pos:"noun",level:"B1",cat:"Problem Solving",exEn:"Write a report.",exHu:"Írjon jelentést."},
+{en:"Urgent",hu:"Sürgős",pron:"SHUHR-guhsh",pos:"adjective",level:"B1",cat:"Problem Solving",exEn:"This is urgent.",exHu:"Ez sürgős."},
+{en:"Manager",hu:"Vezető",pron:"VEH-zeh-tuh",pos:"noun",level:"B1",cat:"Problem Solving",exEn:"Call the manager.",exHu:"Hívja a vezetőt."},
+{en:"Permission",hu:"Engedély",pron:"EN-geh-dayly",pos:"noun",level:"B1",cat:"Problem Solving",exEn:"I need permission.",exHu:"Engedélyre van szükségem."},
+{en:"Passport",hu:"Útlevél",pron:"OOT-leh-vayl",pos:"noun",level:"B1",cat:"Government",exEn:"Show your passport.",exHu:"Mutassa az útlevelét."},
+{en:"Visa",hu:"Vízum",pron:"VEE-zoom",pos:"noun",level:"B1",cat:"Government",exEn:"Apply for a visa.",exHu:"Igényeljen vízumot."},
+{en:"Residence permit",hu:"Tartózkodási engedély",pron:"TAR-tohz-koh-daa-shee EN-geh-dayly",pos:"noun",level:"B1",cat:"Government",exEn:"Renew your residence permit.",exHu:"Újítsa meg a tartózkodási engedélyét."},
+{en:"Work permit",hu:"Munkavállalási engedély",pron:"MOON-kah-vahl-lah-laa-shee EN-geh-dayly",pos:"noun",level:"B1",cat:"Government",exEn:"I have a work permit.",exHu:"Munkavállalási engedélyem van."},
+{en:"Registration",hu:"Regisztráció",pron:"REH-gees-traa-tsee-oh",pos:"noun",level:"B1",cat:"Government",exEn:"Complete your registration.",exHu:"Végezze el a regisztrációt."},
+{en:"Form",hu:"Nyomtatvány",pron:"NYOM-taht-vaany",pos:"noun",level:"B1",cat:"Government",exEn:"Fill in this form.",exHu:"Töltse ki ezt a nyomtatványt."},
+{en:"Fine",hu:"Bírság",pron:"BEER-shaag",pos:"noun",level:"B1",cat:"Government",exEn:"Pay the fine.",exHu:"Fizesse a bírságot."},
+{en:"Authority",hu:"Hatóság",pron:"HAH-toh-shaag",pos:"noun",level:"B1",cat:"Government",exEn:"Contact the authority.",exHu:"Vegye fel a kapcsolatot a hatósággal."},
+{en:"Productivity",hu:"Termelékenység",pron:"TER-meh-lay-keny-shayg",pos:"noun",level:"B2",cat:"Professional",exEn:"Increase productivity.",exHu:"Növelje a termelékenységet."},
+{en:"Efficiency",hu:"Hatékonyság",pron:"HAH-tay-kony-shaag",pos:"noun",level:"B2",cat:"Professional",exEn:"Work with efficiency.",exHu:"Hatékonyan dolgozzon."},
+{en:"Performance",hu:"Teljesítmény",pron:"TEL-yeh-sheet-mayny",pos:"noun",level:"B2",cat:"Professional",exEn:"Good performance this month.",exHu:"Jó teljesítmény ebben a hónapban."},
+{en:"Target",hu:"Célkitűzés",pron:"TSAYL-kee-tuh-zaysh",pos:"noun",level:"B2",cat:"Professional",exEn:"We reached our target.",exHu:"Elértük a célkitűzést."},
+{en:"Deadline",hu:"Határidő",pron:"HAH-taar-ee-duh",pos:"noun",level:"B2",cat:"Professional",exEn:"The deadline is Friday.",exHu:"A határidő péntek."},
+{en:"Project",hu:"Projekt",pron:"PRO-yekt",pos:"noun",level:"B2",cat:"Professional",exEn:"This project is important.",exHu:"Ez a projekt fontos."},
+{en:"Strategy",hu:"Stratégia",pron:"STRAH-tay-gee-ah",pos:"noun",level:"B2",cat:"Professional",exEn:"New business strategy.",exHu:"Új üzleti stratégia."},
+{en:"Budget",hu:"Költségvetés",pron:"KUHLT-shayg-veh-taysh",pos:"noun",level:"B2",cat:"Professional",exEn:"Stay within budget.",exHu:"Maradjon a költségvetésen belül."},
+{en:"Quality",hu:"Minőség",pron:"MEE-nuh-shayg",pos:"noun",level:"B2",cat:"Professional",exEn:"High quality products.",exHu:"Kiváló minőségű termékek."},
+{en:"Profit",hu:"Nyereség",pron:"NYEH-reh-shayg",pos:"noun",level:"B2",cat:"Professional",exEn:"The profit increased.",exHu:"A nyereség nőtt."},
+{en:"Invoice",hu:"Számla",pron:"SAHM-lah",pos:"noun",level:"B2",cat:"Professional",exEn:"Send the invoice.",exHu:"Küldje a számlát."},
+{en:"Customer",hu:"Ügyfél",pron:"UHJ-fayl",pos:"noun",level:"B2",cat:"Professional",exEn:"The customer is happy.",exHu:"Az ügyfél elégedett."},
+{en:"Poultry",hu:"Baromfi",pron:"BAH-rom-fee",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"Poultry farm work.",exHu:"Baromfifarm munka."},
+{en:"Hen",hu:"Tyúk",pron:"tyook",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"The hen lays eggs.",exHu:"A tyúk tojik."},
+{en:"Rooster",hu:"Kakas",pron:"KAH-kahsh",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"The rooster crows at dawn.",exHu:"A kakas hajnalban kukorékol."},
+{en:"Chick",hu:"Csibe",pron:"CHEE-beh",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"Baby chicks in the hatchery.",exHu:"Kis csibék a keltetőben."},
+{en:"Hatchery",hu:"Keltetőház",pron:"KEL-teh-tuh-haaz",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"Work in the hatchery.",exHu:"Keltetőházban dolgozom."},
+{en:"Feed",hu:"Takarmány",pron:"TAH-kar-maany",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"Distribute feed to chickens.",exHu:"Ossza szét a takarmányt a csirkéknek."},
+{en:"Feeding time",hu:"Etetés ideje",pron:"EH-teh-taysh EE-deh-yeh",pos:"phrase",level:"B2",cat:"Poultry Farm",exEn:"It is feeding time now.",exHu:"Most van az etetés ideje."},
+{en:"Egg collection",hu:"Tojásgyűjtés",pron:"TOH-yaash-djuhy-taysh",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"Egg collection at six AM.",exHu:"Tojásgyűjtés reggel hatkor."},
+{en:"Incubator",hu:"Inkubátor",pron:"EEN-koo-baa-tor",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"Check the incubator temperature.",exHu:"Ellenőrizze az inkubátor hőmérsékletét."},
+{en:"Cage",hu:"Ketrec",pron:"KEH-trets",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"Clean the cage daily.",exHu:"Naponta takarítsa a ketrecet."},
+{en:"Cleaning",hu:"Takarítás",pron:"TAH-kah-ree-taash",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"Cleaning is mandatory.",exHu:"A takarítás kötelező."},
+{en:"Disinfection",hu:"Fertőtlenítés",pron:"FER-tuh-tleh-nee-taysh",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"Daily disinfection required.",exHu:"Napi fertőtlenítés szükséges."},
+{en:"Warehouse",hu:"Raktár",pron:"RAHK-taar",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"Store eggs in the warehouse.",exHu:"Tárolja a tojásokat a raktárban."},
+{en:"Production",hu:"Termelés",pron:"TER-meh-laysh",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"Daily egg production.",exHu:"Napi tojástermelés."},
+{en:"Inspection",hu:"Ellenőrzés",pron:"EL-leh-nuhr-zaysh",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"Regular farm inspection.",exHu:"Rendszeres farmellenőrzés."},
+{en:"Veterinarian",hu:"Állatorvos",pron:"AHL-laht-or-vosh",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"The vet checks the hens.",exHu:"Az állatorvos ellenőrzi a tyúkokat."},
+{en:"Biosecurity",hu:"Biobiztonság",pron:"BEE-oh-beez-ton-shaag",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"Strict biosecurity measures.",exHu:"Szigorú biobiztonsági intézkedések."},
+{en:"Ventilation",hu:"Szellőztetés",pron:"SEL-luh-zteh-taysh",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"Check the ventilation system.",exHu:"Ellenőrizze a szellőztetési rendszert."},
+{en:"Supervisor",hu:"Felügyelő",pron:"FEL-uh-djeh-luh",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"Report to the supervisor.",exHu:"Jelentsen a felügyelőnek."},
+{en:"Worker",hu:"Munkás",pron:"MOON-kaash",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"A good worker arrives on time.",exHu:"Egy jó munkás időben érkezik."},
+{en:"Night shift",hu:"Éjszakai műszak",pron:"AYY-sah-kah-ee MUH-sahk",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"I work the night shift.",exHu:"Éjszakai műszakban dolgozom."},
+{en:"Morning shift",hu:"Reggeli műszak",pron:"REG-geh-lee MUH-sahk",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"Morning shift starts at five.",exHu:"A reggeli műszak ötkor kezdődik."},
+{en:"Temperature control",hu:"Hőmérséklet-szabályozás",pron:"HUH-mayr-shay-klet-sah-baah-lyoh-zaash",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"Control the temperature.",exHu:"Szabályozza a hőmérsékletet."},
+{en:"Mortality rate",hu:"Elhullási arány",pron:"EL-hool-laa-shee AH-raany",pos:"noun",level:"B2",cat:"Poultry Farm",exEn:"Low mortality rate today.",exHu:"Alacsony az elhullási arány ma."},
+{en:"Machine",hu:"Gép",pron:"gayp",pos:"noun",level:"B2",cat:"Factory",exEn:"The machine is running.",exHu:"A gép megy."},
+{en:"Operator",hu:"Kezelő",pron:"KEH-zeh-luh",pos:"noun",level:"B2",cat:"Factory",exEn:"Machine operator needed.",exHu:"Gépkezelő szükséges."},
+{en:"Assembly line",hu:"Összeszerelő sor",pron:"UHS-seh-seh-reh-luh shor",pos:"noun",level:"B2",cat:"Factory",exEn:"Work on the assembly line.",exHu:"Az összeszerelő soron dolgozom."},
+{en:"Maintenance",hu:"Karbantartás",pron:"KAR-bahn-tar-taash",pos:"noun",level:"B2",cat:"Factory",exEn:"Regular maintenance needed.",exHu:"Rendszeres karbantartás szükséges."},
+{en:"Safety equipment",hu:"Védőfelszerelés",pron:"VAY-duh-fel-seh-reh-laysh",pos:"noun",level:"B2",cat:"Factory",exEn:"Wear all safety equipment.",exHu:"Viselje az összes védőfelszerelést."},
+{en:"Quality control",hu:"Minőségellenőrzés",pron:"MEE-nuh-shayg-el-leh-nuhr-zaysh",pos:"noun",level:"B2",cat:"Factory",exEn:"Strict quality control.",exHu:"Szigorú minőségellenőrzés."},
+{en:"Forklift",hu:"Targonca",pron:"TAR-gohn-tsah",pos:"noun",level:"B2",cat:"Factory",exEn:"Drive the forklift carefully.",exHu:"Vezesse óvatosan a targoncát."},
+{en:"Pallet",hu:"Raklap",pron:"RAHK-lahp",pos:"noun",level:"B2",cat:"Factory",exEn:"Stack the pallets.",exHu:"Rakja fel a raklapokat."},
+{en:"Conveyor belt",hu:"Futószalag",pron:"FOO-toh-sah-lahg",pos:"noun",level:"B2",cat:"Factory",exEn:"Place items on the belt.",exHu:"Tegye az árut a futószalagra."},
+{en:"Defect",hu:"Hiba",pron:"HEE-bah",pos:"noun",level:"B2",cat:"Factory",exEn:"Report defects immediately.",exHu:"Azonnal jelezze a hibákat."},
+{en:"Spare parts",hu:"Alkatrészek",pron:"AHL-kah-tray-sek",pos:"noun",level:"B2",cat:"Factory",exEn:"Order spare parts.",exHu:"Rendelje meg az alkatrészeket."},
+{en:"Safety glasses",hu:"Védőszemüveg",pron:"VAY-duh-seh-muh-veg",pos:"noun",level:"B2",cat:"Factory",exEn:"Wear safety glasses.",exHu:"Viselje a védőszemüveget."},
+{en:"Hard hat",hu:"Védősisak",pron:"VAY-duh-shee-shahk",pos:"noun",level:"B2",cat:"Factory",exEn:"Hard hat required.",exHu:"Védősisak szükséges."},
+{en:"Gloves",hu:"Kesztyű",pron:"KES-tyuh",pos:"noun",level:"B2",cat:"Factory",exEn:"Put on your gloves.",exHu:"Vegye fel a kesztyűjét."},
+{en:"Raw material",hu:"Nyersanyag",pron:"NYERSH-ah-nyahg",pos:"noun",level:"B2",cat:"Factory",exEn:"Raw materials arrived.",exHu:"Megérkezett a nyersanyag."},
+{en:"Finished goods",hu:"Késztermék",pron:"KAYST-ter-mayk",pos:"noun",level:"B2",cat:"Factory",exEn:"Pack the finished goods.",exHu:"Csomagolja a késztermékeket."},
+{en:"Loading dock",hu:"Rakodóterület",pron:"RAH-koh-doh-teh-ruh-let",pos:"noun",level:"B2",cat:"Factory",exEn:"Trucks at the loading dock.",exHu:"Teherautók a rakodóterületen."},
+{en:"Production line",hu:"Termelési sor",pron:"TER-meh-lay-shee shor",pos:"noun",level:"B2",cat:"Factory",exEn:"Production line is running.",exHu:"A termelési sor megy."},
+{en:"Work uniform",hu:"Munkaruha",pron:"MOON-kah-roo-hah",pos:"noun",level:"B2",cat:"Factory",exEn:"Wear your work uniform.",exHu:"Viselje a munkaruháját."},
+{en:"Where is the toilet?",hu:"Hol a WC?",pron:"hol ah VAY-tsay",pos:"phrase",level:"A1",cat:"Survival",exEn:"Excuse me, where is the toilet?",exHu:"Elnézést, hol a WC?"},
+{en:"I am lost",hu:"Eltévedtem",pron:"EL-tay-ved-tem",pos:"phrase",level:"A1",cat:"Survival",exEn:"Help me, I am lost.",exHu:"Segítsen, eltévedtem."},
+{en:"Call the police",hu:"Hívja a rendőrséget",pron:"HEEV-yah ah REN-duhr-shay-get",pos:"phrase",level:"B1",cat:"Survival",exEn:"Please call the police.",exHu:"Kérem hívja a rendőrséget."},
+{en:"I need an interpreter",hu:"Tolmácsra van szükségem",pron:"TOL-maach-rah vahn SUH-kshay-gem",pos:"phrase",level:"B1",cat:"Survival",exEn:"I need an interpreter.",exHu:"Tolmácsra van szükségem."},
+{en:"Where do I sign?",hu:"Hova írjak alá?",pron:"HOH-vah EER-yahk AH-laa",pos:"phrase",level:"A2",cat:"Survival",exEn:"Where do I sign the paper?",exHu:"Hova írjak alá a papírra?"},
+{en:"I work here",hu:"Itt dolgozom",pron:"EET DOL-goh-zom",pos:"phrase",level:"A1",cat:"Survival",exEn:"I work here at this factory.",exHu:"Itt dolgozom ennél a gyárnál."},
+{en:"I don't speak Hungarian",hu:"Nem tudok magyarul",pron:"nem TOO-dok MAH-djah-rool",pos:"phrase",level:"A1",cat:"Survival",exEn:"Sorry, I don't speak Hungarian.",exHu:"Elnézést, nem tudok magyarul."},
+{en:"What time does work end?",hu:"Mikor ér véget a munka?",pron:"MEE-kor ayr VAY-get ah MOON-kah",pos:"phrase",level:"A2",cat:"Survival",exEn:"What time does work end today?",exHu:"Mikor ér véget ma a munka?"},
+{en:"Where is the canteen?",hu:"Hol a büfé?",pron:"hol ah BUH-fay",pos:"phrase",level:"A2",cat:"Survival",exEn:"Where is the canteen?",exHu:"Hol a büfé kérem?"},
+{en:"I am hungry",hu:"Éhes vagyok",pron:"AY-hesh VAH-djok",pos:"phrase",level:"A1",cat:"Survival",exEn:"I am very hungry.",exHu:"Nagyon éhes vagyok."},
+{en:"I am tired",hu:"Fáradt vagyok",pron:"FAA-rahdt VAH-djok",pos:"phrase",level:"A1",cat:"Survival",exEn:"I am tired after work.",exHu:"Fáradt vagyok munka után."},
+{en:"I am sick",hu:"Beteg vagyok",pron:"BEH-teg VAH-djok",pos:"phrase",level:"A1",cat:"Survival",exEn:"I am sick today.",exHu:"Ma beteg vagyok."},
+{en:"There was an accident",hu:"Baleset történt",pron:"BAH-leh-shet TUH-raynt",pos:"phrase",level:"B1",cat:"Survival",exEn:"There was an accident at work.",exHu:"Baleset történt a munkahelyen."},
+{en:"I need a doctor",hu:"Orvosra van szükségem",pron:"OR-vosh-rah vahn SUH-kshay-gem",pos:"phrase",level:"A1",cat:"Survival",exEn:"I need a doctor urgently.",exHu:"Sürgősen orvosra van szükségem."},
+{en:"How much is the ticket?",hu:"Mennyibe kerül a jegy?",pron:"MEN-nyee-beh KEH-ruhl ah yedj",pos:"phrase",level:"A2",cat:"Survival",exEn:"How much is a bus ticket?",exHu:"Mennyibe kerül a buszjegy?"},
+{en:"Agenda",hu:"Napirend",pron:"NAH-pee-rend",pos:"noun",level:"B2",cat:"Business",exEn:"Send the meeting agenda.",exHu:"Küldje a tárgyalás napirendjét."},
+{en:"Minutes",hu:"Jegyzőkönyv",pron:"YEDJ-zuh-kuh-nyv",pos:"noun",level:"B2",cat:"Business",exEn:"Write the meeting minutes.",exHu:"Írja meg az ülés jegyzőkönyvét."},
+{en:"Presentation",hu:"Prezentáció",pron:"PREH-zen-taa-tsee-oh",pos:"noun",level:"B2",cat:"Business",exEn:"Prepare a presentation.",exHu:"Készítsen prezentációt."},
+{en:"Partnership",hu:"Partnerség",pron:"PART-ner-shayg",pos:"noun",level:"B2",cat:"Business",exEn:"New business partnership.",exHu:"Új üzleti partnerség."},
+{en:"Agreement",hu:"Megállapodás",pron:"MEG-ahl-lah-poh-daash",pos:"noun",level:"B2",cat:"Business",exEn:"Sign the agreement.",exHu:"Írja alá a megállapodást."},
+{en:"Turnover",hu:"Forgalom",pron:"FOR-gah-lom",pos:"noun",level:"B2",cat:"Business",exEn:"Annual turnover figures.",exHu:"Éves forgalmi adatok."},
+{en:"Competitor",hu:"Versenytárs",pron:"VER-shen-taarsh",pos:"noun",level:"B2",cat:"Business",exEn:"Watch the competitor.",exHu:"Figyelje a versenytársat."},
+{en:"Feedback",hu:"Visszajelzés",pron:"VEES-sah-yel-zaysh",pos:"noun",level:"B2",cat:"Business",exEn:"Customer feedback is important.",exHu:"Az ügyfél visszajelzése fontos."},
+{en:"Refund",hu:"Visszatérítés",pron:"VEES-sah-tay-ree-taysh",pos:"noun",level:"B2",cat:"Business",exEn:"Request a refund.",exHu:"Kérjen visszatérítést."},
+{en:"Warranty",hu:"Garancia",pron:"GAH-rahn-tsee-ah",pos:"noun",level:"B2",cat:"Business",exEn:"Two-year warranty.",exHu:"Kétéves garancia."},
+{en:"Negotiation",hu:"Tárgyalás",pron:"TAAR-djah-laash",pos:"noun",level:"C1",cat:"Advanced",exEn:"Successful negotiation.",exHu:"Sikeres tárgyalás."},
+{en:"Legislation",hu:"Jogalkotás",pron:"YOG-ahl-koh-taash",pos:"noun",level:"C1",cat:"Legal",exEn:"New legislation passed.",exHu:"Új jogszabály lépett hatályba."},
+{en:"Regulation",hu:"Szabályozás",pron:"SAH-baah-lyoh-zaash",pos:"noun",level:"C1",cat:"Legal",exEn:"Follow the regulations.",exHu:"Tartsa be az előírásokat."},
+{en:"Compliance",hu:"Megfelelés",pron:"MEG-feh-leh-laysh",pos:"noun",level:"C1",cat:"Legal",exEn:"Ensure compliance.",exHu:"Biztosítsa a megfelelést."},
+{en:"Liability",hu:"Felelősség",pron:"FEH-leh-luhsh-shayg",pos:"noun",level:"C1",cat:"Legal",exEn:"Legal liability issue.",exHu:"Jogi felelősségi kérdés."},
+{en:"Arbitration",hu:"Választottbíráskodás",pron:"VAH-lahsh-tott-bee-raash-koh-daash",pos:"noun",level:"C1",cat:"Legal",exEn:"Resolve through arbitration.",exHu:"Rendezze választottbírósággal."},
+{en:"Intellectual property",hu:"Szellemi tulajdon",pron:"SEL-leh-mee TOO-lah-don",pos:"noun",level:"C1",cat:"Legal",exEn:"Protect intellectual property.",exHu:"Védje a szellemi tulajdont."},
+{en:"Procurement",hu:"Közbeszerzés",pron:"KUHZ-beh-ser-zaysh",pos:"noun",level:"C1",cat:"Advanced",exEn:"Public procurement process.",exHu:"Közbeszerzési eljárás."},
+{en:"Stakeholder",hu:"Érdekelt fél",pron:"AYR-deh-kelt fayl",pos:"noun",level:"C1",cat:"Advanced",exEn:"All stakeholders agreed.",exHu:"Minden érdekelt fél beleegyezett."},
+{en:"Sustainability",hu:"Fenntarthatóság",pron:"FEN-tahrt-hah-toh-shaag",pos:"noun",level:"C1",cat:"Advanced",exEn:"Environmental sustainability.",exHu:"Környezeti fenntarthatóság."},
+{en:"Innovation",hu:"Innováció",pron:"EEN-noh-vaa-tsee-oh",pos:"noun",level:"C1",cat:"Advanced",exEn:"Drive innovation forward.",exHu:"Vigye előre az innovációt."},
+{en:"Implementation",hu:"Megvalósítás",pron:"MEG-vah-loh-shee-taash",pos:"noun",level:"C1",cat:"Advanced",exEn:"Successful implementation.",exHu:"Sikeres megvalósítás."},
+{en:"Optimization",hu:"Optimalizálás",pron:"OP-tee-mah-lee-zaa-laash",pos:"noun",level:"C1",cat:"Technical",exEn:"Process optimization.",exHu:"Folyamat-optimalizálás."},
+{en:"Infrastructure",hu:"Infrastruktúra",pron:"EEN-frah-shtrook-too-rah",pos:"noun",level:"C1",cat:"Technical",exEn:"Digital infrastructure.",exHu:"Digitális infrastruktúra."},
+{en:"Transparency",hu:"Átláthatóság",pron:"AAT-laat-hah-toh-shaag",pos:"noun",level:"C1",cat:"Advanced",exEn:"Corporate transparency.",exHu:"Vállalati átláthatóság."},
+{en:"Consensus",hu:"Konszenzus",pron:"KON-sen-zoosh",pos:"noun",level:"C1",cat:"Advanced",exEn:"Reach a consensus.",exHu:"Jusson konszenzusra."},
+{en:"Benchmark",hu:"Mérce",pron:"MAYR-tseh",pos:"noun",level:"C1",cat:"Technical",exEn:"Industry benchmark.",exHu:"Iparági mérce."},
+{en:"Hereby",hu:"Ezennel",pron:"EH-zen-nel",pos:"adverb",level:"C1",cat:"Formal",exEn:"I hereby declare.",exHu:"Ezennel kijelentem."},
+{en:"In accordance with",hu:"Összhangban",pron:"UHSH-hahng-bahn",pos:"phrase",level:"C1",cat:"Formal",exEn:"In accordance with the law.",exHu:"A törvénnyel összhangban."},
+{en:"Jurisdiction",hu:"Joghatóság",pron:"YOG-hah-toh-shaag",pos:"noun",level:"C1",cat:"Legal",exEn:"Which jurisdiction applies?",exHu:"Melyik joghatóság vonatkozik?"},
+{en:"Defendant",hu:"Alperes",pron:"AHL-peh-resh",pos:"noun",level:"C1",cat:"Legal",exEn:"The defendant appeared in court.",exHu:"Az alperes megjelent a bíróságon."},
+{en:"Plaintiff",hu:"Felperes",pron:"FEL-peh-resh",pos:"noun",level:"C1",cat:"Legal",exEn:"The plaintiff won the case.",exHu:"A felperes megnyerte az ügyet."},
+{en:"Testimony",hu:"Tanúvallomás",pron:"TAH-noo-vahl-loh-maash",pos:"noun",level:"C1",cat:"Legal",exEn:"Give testimony in court.",exHu:"Tanúvallomást tesz a bíróságon."},
+{en:"Annual report",hu:"Éves jelentés",pron:"AY-vesh YEH-len-taysh",pos:"noun",level:"C1",cat:"Business",exEn:"Annual report review.",exHu:"Éves jelentés áttekintése."},
+{en:"Market share",hu:"Piaci részesedés",pron:"PEE-ah-tsee RAY-zeh-sheh-daysh",pos:"noun",level:"C1",cat:"Business",exEn:"Increase market share.",exHu:"Növelje a piaci részesedést."},
+{en:"Shareholders",hu:"Részvényesek",pron:"RAYZ-vayn-yeh-shek",pos:"noun",level:"C1",cat:"Business",exEn:"Shareholder meeting.",exHu:"Részvényesi gyűlés."},
+];
+// STATE
+let lvFilter='all',catFilter='all',srchFilter='',curPage=1;
+const PS=24;
+let favs=JSON.parse(localStorage.getItem('hu_favs')||'[]');
+let learned=JSON.parse(localStorage.getItem('hu_learned')||'[]');
+let daily=JSON.parse(localStorage.getItem('hu_daily')||'[]');
+let dailyDate=localStorage.getItem('hu_daily_date')||'';
+let fcWords=[],fcIdx=0;
+let qWords=[],qIdx=0,qScore=0,qAnswered=false,qTotal=20;
+
+// NAV
+function showSec(id){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('sec-'+id).classList.add('on');
+  document.querySelectorAll('.nb').forEach(b=>{if(b.textContent.toLowerCase().includes(id.slice(0,4)))b.classList.add('on');});
+  if(id==='dict')renderWords();
+  if(id==='flash'){fillFCCats();initFC();}
+  if(id==='favs')renderFavs();
+  if(id==='prog')renderProg();
+  if(id==='daily')renderDaily();
+  if(id==='work')renderWork();
+  if(id==='cats')renderCats();
+  updateStats();
+}
+
+// THEME
+function toggleTheme(){
+  const dark=document.body.getAttribute('data-theme')==='dark';
+  document.body.setAttribute('data-theme',dark?'light':'dark');
+  document.getElementById('tbtn').textContent=dark?'🌙 Dark':'☀️ Light';
+}
+
+// STATS
+function updateStats(){
+  document.getElementById('hw').textContent=DB.length;
+  document.getElementById('hf').textContent=favs.length;
+}
+
+// SEARCH + FILTER
+function doSearch(){srchFilter=document.getElementById('si').value.trim().toLowerCase();curPage=1;renderWords();}
+function setLv(lv,btn){lvFilter=lv;document.querySelectorAll('.lb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');curPage=1;renderWords();}
+
+function getFiltered(){
+  const dir=document.querySelector('input[name="sd"]:checked')?.value||'both';
+  return DB.filter(w=>{
+    const ml=lvFilter==='all'||w.level===lvFilter;
+    const mc=catFilter==='all'||w.cat===catFilter;
+    let ms=true;
+    if(srchFilter){
+      if(dir==='en')ms=w.en.toLowerCase().includes(srchFilter);
+      else if(dir==='hu')ms=w.hu.toLowerCase().includes(srchFilter);
+      else ms=w.en.toLowerCase().includes(srchFilter)||w.hu.toLowerCase().includes(srchFilter)||w.cat.toLowerCase().includes(srchFilter);
+    }
+    return ml&&mc&&ms;
+  });
+}
+
+function wCard(w,showCat){
+  const fk=w.en+'|'+w.hu;
+  const isFav=favs.includes(fk);
+  const isLearned=learned.includes(fk);
+  const lvClass='b'+w.level.toLowerCase();
+  return `<div class="wc">
+    <div class="wct">
+      <div>
+        <div class="wen">${w.en}</div>
+        <div class="whu">${w.hu}</div>
+        <div class="wpr">/${w.pron}/</div>
+        ${showCat!==false?`<div class="wcat">${w.cat}</div>`:''}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:3px;align-items:flex-end">
+        <span class="wlvl ${lvClass}">${w.level}</span>
+        <span class="wpos">${w.pos}</span>
+      </div>
+    </div>
+    <div class="wex">
+      <div class="xen">🇬🇧 ${w.exEn}</div>
+      <div class="xhu">🇭🇺 ${w.exHu}</div>
+    </div>
+    <div class="wact">
+      <button class="wb ${isFav?'on':''}" onclick="toggleFav('${esc(w.en)}','${esc(w.hu)}',this)">⭐ ${isFav?'Saved':'Save'}</button>
+      <button class="wb ${isLearned?'on':''}" onclick="toggleLearned('${esc(w.en)}','${esc(w.hu)}',this)">✅ ${isLearned?'Learned':'Mark'}</button>
+    </div>
+  </div>`;
+}
+
+function esc(s){return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'");}
+
+function renderWords(){
+  const words=getFiltered();
+  const start=(curPage-1)*PS;
+  const paged=words.slice(start,start+PS);
+  document.getElementById('ri').textContent=`Showing ${paged.length} of ${words.length} results`;
+  const el=document.getElementById('wl');
+  if(!words.length){el.innerHTML='<div class="emp"><div class="big">🔍</div><p>No results found.</p></div>';document.getElementById('pag').innerHTML='';return;}
+  el.innerHTML=paged.map(w=>wCard(w)).join('');
+  renderPag(words.length);
+}
+
+function renderPag(total){
+  const pages=Math.ceil(total/PS);
+  const el=document.getElementById('pag');
+  if(pages<=1){el.innerHTML='';return;}
+  el.innerHTML=Array.from({length:pages},(_,i)=>`<button class="pb ${i+1===curPage?'on':''}" onclick="goPage(${i+1})">${i+1}</button>`).join('');
+}
+function goPage(p){curPage=p;renderWords();window.scrollTo(0,0);}
+
+// FAV / LEARNED
+function toggleFav(en,hu,btn){
+  const k=en+'|'+hu;
+  if(favs.includes(k)){favs=favs.filter(f=>f!==k);btn.textContent='⭐ Save';btn.classList.remove('on');}
+  else{favs.push(k);btn.textContent='⭐ Saved';btn.classList.add('on');}
+  localStorage.setItem('hu_favs',JSON.stringify(favs));
+  updateStats();
+}
+function toggleLearned(en,hu,btn){
+  const k=en+'|'+hu;
+  if(learned.includes(k)){learned=learned.filter(l=>l!==k);btn.textContent='✅ Mark';btn.classList.remove('on');}
+  else{learned.push(k);btn.textContent='✅ Learned';btn.classList.add('on');}
+  localStorage.setItem('hu_learned',JSON.stringify(learned));
+}
+
+function renderFavs(){
+  const el=document.getElementById('favcont');
+  const fw=DB.filter(w=>favs.includes(w.en+'|'+w.hu));
+  if(!fw.length){el.innerHTML='<div class="emp"><div class="big">⭐</div><p>No favorites yet. Browse the Dictionary and save words.</p></div>';return;}
+  el.innerHTML='<div id="wl">'+fw.map(w=>wCard(w)).join('')+'</div>';
+}
+
+// FLASHCARDS
+function fillFCCats(){
+  const sel=document.getElementById('fccat');
+  const cats=[...new Set(DB.map(w=>w.cat))].sort();
+  sel.innerHTML='<option value="all">All Categories</option>'+cats.map(c=>`<option value="${c}">${c}</option>`).join('');
+}
+function initFC(){
+  const lv=document.getElementById('fclv').value;
+  const cat=document.getElementById('fccat').value;
+  let pool=DB.filter(w=>{
+    const ml=lv==='all'||(lv==='fav'?favs.includes(w.en+'|'+w.hu):w.level===lv);
+    return ml&&(cat==='all'||w.cat===cat);
+  });
+  if(!pool.length)pool=[...DB];
+  fcWords=pool;fcIdx=0;showFC();
+}
+function shuffleFC(){
+  for(let i=fcWords.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcWords[i],fcWords[j]]=[fcWords[j],fcWords[i]];}
+  fcIdx=0;showFC();
+}
+function showFC(){
+  document.getElementById('fcard').classList.remove('flip');
+  const w=fcWords[fcIdx];
+  document.getElementById('fcw').textContent=w.en;
+  document.getElementById('fct').textContent=w.hu;
+  document.getElementById('fcp').textContent='/'+w.pron+'/';
+  document.getElementById('fcee').textContent='🇬🇧 '+w.exEn;
+  document.getElementById('fceh').textContent='🇭🇺 '+w.exHu;
+  document.getElementById('fctr').textContent=(fcIdx+1)+' / '+fcWords.length;
+  document.getElementById('fpf').style.width=((fcIdx+1)/fcWords.length*100).toFixed(0)+'%';
+}
+function flipFC(){document.getElementById('fcard').classList.toggle('flip');}
+function fcNav(d){fcIdx=(fcIdx+d+fcWords.length)%fcWords.length;showFC();}
+
+// QUIZ
+function startQ(){
+  const lv=document.getElementById('qlv').value;
+  qTotal=parseInt(document.getElementById('qct').value);
+  let pool=lv==='all'?[...DB]:DB.filter(w=>w.level===lv);
+  if(pool.length<4)pool=[...DB];
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  qWords=pool.slice(0,qTotal);qIdx=0;qScore=0;
+  document.getElementById('qsetup').style.display='none';
+  document.getElementById('qres').style.display='none';
+  document.getElementById('qgame').style.display='block';
+  document.getElementById('qt').textContent=qTotal;
+  document.getElementById('qm').textContent=qTotal;
+  showQ();
+}
+function showQ(){
+  qAnswered=false;
+  const w=qWords[qIdx];
+  const toHU=Math.random()>.5;
+  document.getElementById('qdir').textContent=toHU?'Translate to Hungarian:':'Translate to English:';
+  document.getElementById('qword').textContent=toHU?w.en:w.hu;
+  document.getElementById('qpron').textContent=toHU?'':'/'+w.pron+'/';
+  document.getElementById('qs').textContent=qScore;
+  document.getElementById('qn').textContent=qIdx+1;
+  document.getElementById('qpf').style.width=(qIdx/qTotal*100)+'%';
+  document.getElementById('qfb').className='qfb';
+  document.getElementById('qnx').style.display='none';
+  const correct=toHU?w.hu:w.en;
+  const pool=[...DB].filter(x=>x!==w);
+  const wrongs=[];
+  for(let i=0;i<3&&pool.length;i++){const ri=Math.floor(Math.random()*pool.length);wrongs.push(toHU?pool[ri].hu:pool[ri].en);pool.splice(ri,1);}
+  const opts=[correct,...wrongs].sort(()=>Math.random()-.5);
+  document.getElementById('qopts').innerHTML=opts.map(o=>`<button class="qo" onclick="checkQ(this,'${esc(o)}','${esc(correct)}')">${o}</button>`).join('');
+}
+function checkQ(btn,chosen,correct){
+  if(qAnswered)return;qAnswered=true;
+  document.querySelectorAll('.qo').forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add('ok');});
+  const fb=document.getElementById('qfb');
+  if(chosen===correct){qScore++;btn.classList.add('ok');fb.textContent='✅ Correct!';fb.className='qfb ok';}
+  else{btn.classList.add('no');fb.textContent='❌ Wrong. Correct: '+correct;fb.className='qfb no';}
+  document.getElementById('qs').textContent=qScore;
+  document.getElementById('qnx').style.display='block';
+}
+function nextQ(){
+  qIdx++;
+  if(qIdx>=qTotal)endQ();
+  else showQ();
+}
+function endQ(){
+  document.getElementById('qgame').style.display='none';
+  document.getElementById('qres').style.display='block';
+  const pct=Math.round(qScore/qTotal*100);
+  document.getElementById('rs').textContent=qScore+'/'+qTotal;
+  document.getElementById('rm').textContent=pct>=90?'🏆 Excellent! Hungarian master!':pct>=70?'🎉 Great job! Keep practicing!':pct>=50?'👍 Good effort. Review and retry.':'💪 Keep studying. You will improve! ('+pct+'%)';
+}
+function restartQ(){document.getElementById('qres').style.display='none';document.getElementById('qsetup').style.display='block';}
+
+// PROGRESS
+function renderProg(){
+  const total=DB.length,lc=learned.length;
+  const pct=Math.round(lc/total*100);
+  document.getElementById('opct').textContent=pct+'%';
+  document.getElementById('lc').textContent=lc+' learned';
+  document.getElementById('tc').textContent=total;
+  document.getElementById('ocirc').style.strokeDashoffset=233-(233*pct/100);
+  const lvls=['A1','A2','B1','B2','C1'];
+  const cols={A1:'#2e7d5e',A2:'#2563a8',B1:'#7c3aed',B2:'#c1440e',C1:'#333'};
+  document.getElementById('plist').innerHTML=lvls.map(lv=>{
+    const lws=DB.filter(w=>w.level===lv);
+    const ll=lws.filter(w=>learned.includes(w.en+'|'+w.hu)).length;
+    const lp=Math.round(ll/lws.length*100);
+    return `<div class="pit"><div class="pil">${lv} — ${lws.length} words</div><div class="pibw"><div class="pib" style="width:${lp}%;background:${cols[lv]}"></div></div><div class="pip">${lp}%</div></div>`;
+  }).join('');
+}
+function resetProg(){if(!confirm('Reset all progress?'))return;learned=[];localStorage.removeItem('hu_learned');renderProg();}
+
+// DAILY
+function renderDaily(){
+  const today=new Date().toDateString();
+  if(dailyDate!==today||!daily.length)newDaily();
+  else showDaily();
+}
+function newDaily(){
+  const today=new Date().toDateString();
+  const pool=[...DB];
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  daily=pool.slice(0,20).map(w=>({k:w.en+'|'+w.hu,done:false}));
+  dailyDate=today;
+  localStorage.setItem('hu_daily',JSON.stringify(daily));
+  localStorage.setItem('hu_daily_date',today);
+  showDaily();
+}
+function showDaily(){
+  const done=daily.filter(d=>d.done).length;
+  document.getElementById('dstat').textContent=`Today: ${done} / ${daily.length} words practiced`;
+  document.getElementById('dgrid').innerHTML=daily.map((d,i)=>{
+    const w=DB.find(x=>x.en+'|'+x.hu===d.k)||DB[i%DB.length];
+    return `<div class="dwd ${d.done?'done':''}" id="dw${i}">
+      <div><div class="den">${w.en}</div><div class="dhu">${w.hu}</div><div class="dpr">/${w.pron}/</div></div>
+      <button class="dck ${d.done?'on':''}" onclick="markD(${i})">${d.done?'✓':''}</button>
+    </div>`;
+  }).join('');
+}
+function markD(i){daily[i].done=!daily[i].done;localStorage.setItem('hu_daily',JSON.stringify(daily));showDaily();}
+
+// WORK
+function renderWork(){
+  const map={poultry:'Poultry Farm',factory:'Factory',survival:'Survival',business:'Business'};
+  Object.entries(map).forEach(([id,cat])=>{
+    const words=DB.filter(w=>w.cat===cat);
+    const el=document.getElementById('wp-'+id);
+    el.innerHTML=words.length?'<div id="wl">'+words.map(w=>wCard(w,false)).join('')+'</div>':'<p style="color:var(--text2);padding:16px">More vocabulary coming soon.</p>';
+  });
+}
+function showWT(tab,btn){
+  document.querySelectorAll('.wp').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.wt').forEach(b=>b.classList.remove('on'));
+  document.getElementById('wp-'+tab).classList.add('on');
+  btn.classList.add('on');
+}
+
+// CATEGORIES
+const catIcons={Greetings:'👋',Numbers:'🔢',Colors:'🎨',Days:'📅',Months:'🗓️',Family:'👨‍👩‍👧','Basic Questions':'❓','Common Verbs':'⚡',Food:'🍽️',Directions:'🗺️',Shopping:'🛍️',Restaurant:'🍴',Transportation:'🚌',Housing:'🏠',Work:'💼',Time:'⏰','Daily Activities':'☀️',Healthcare:'⚕️',Banking:'🏦',Telephone:'📞','Problem Solving':'🔧',Professional:'📊','Poultry Farm':'🐔',Factory:'⚙️',Survival:'🗣️',Business:'💼',Advanced:'🎓',Legal:'⚖️',Formal:'📜',Technical:'🔬',Government:'🏛️',Adjectives:'🔤'};
+function renderCats(){
+  const cats={};
+  DB.forEach(w=>{cats[w.cat]=(cats[w.cat]||0)+1;});
+  document.getElementById('kgrid').innerHTML=Object.entries(cats).map(([c,n])=>`<div class="kb" onclick="filterCat('${esc(c)}')"><div class="ki">${catIcons[c]||'📝'}</div><div class="kn">${c}</div><div class="kc">${n} words</div></div>`).join('');
+  document.getElementById('kwds').innerHTML='';
+}
+function filterCat(cat){
+  catFilter=cat;
+  const words=DB.filter(w=>w.cat===cat);
+  document.getElementById('kwds').innerHTML=`<div class="stitle" style="margin-top:18px">${cat} (${words.length})</div><div id="wl">${words.map(w=>wCard(w,false)).join('')}</div>`;
+  document.querySelectorAll('.kb').forEach(b=>{b.classList.toggle('on',b.querySelector('.kn').textContent===cat);});
+}
+
+// INIT
+updateStats();
+initFC();
+</script>
+</body>
+</html>
