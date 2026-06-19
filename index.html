@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="https://code.responsivevoice.org/responsivevoice.js?key=FREE"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hungarian Language Learning Hub</title>
 <style>
@@ -1035,14 +1034,19 @@ function filterCat(cat){
   document.querySelectorAll('.kb').forEach(b=>{b.classList.toggle('on',b.querySelector('.kn').textContent===cat);});
 }
 
-// SPEECH — ResponsiveVoice Hungarian Female
+// SPEECH — MyMemory TTS API (free, real Hungarian voice from server, no API key needed)
+let currentAudio = null;
 function speakWord(text) {
-  if (typeof responsiveVoice === 'undefined') {
-    alert('Audio needs internet connection. Please connect and reload the page.');
-    return;
-  }
-  responsiveVoice.cancel();
-  responsiveVoice.speak(text, 'Hungarian Female', { rate: 0.9, pitch: 1, volume: 1 });
+  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+  const encoded = encodeURIComponent(text);
+  const url = `https://api.mymemory.translated.net/api/tts?q=${encoded}&lang=hu-HU`;
+  currentAudio = new Audio(url);
+  currentAudio.playbackRate = 0.85;
+  currentAudio.volume = 1;
+  currentAudio.play().catch(err => {
+    console.error('Audio error:', err);
+    alert('Could not play audio. Make sure you are connected to the internet.');
+  });
 }
 function speakFC() {
   if (fcWords.length) speakWord(fcWords[fcIdx].hu);
