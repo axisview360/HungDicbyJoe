@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="https://code.responsivevoice.org/responsivevoice.js?key=FREE"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hungarian Language Learning Hub</title>
 <style>
@@ -180,7 +181,7 @@ button{cursor:pointer;font-family:inherit}
 <div class="hero">
 <h1>Learn Hungarian Today</h1>
 <p>From first greetings to professional fluency. 1,500+ words, 500+ phrases, flashcards, quizzes and more.</p>
-    <p style="margin-top:10px;font-size:.8rem;opacity:.85;background:rgba(255,255,255,.15);display:inline-block;padding:5px 12px;border-radius:50px">🔊 Audio pronunciation on every word — uses your browser's built-in speech engine (works best in Chrome)</p>
+    <p style="margin-top:10px;font-size:.8rem;opacity:.85;background:rgba(255,255,255,.15);display:inline-block;padding:5px 12px;border-radius:50px">🔊 Tap 'Listen' on any word to hear it spoken by a Hungarian voice (requires internet)</p>
 <div class="hstats">
 <div class="hs"><div class="n" id="hw">0</div><div class="l">Words</div></div>
 <div class="hs"><div class="n">500+</div><div class="l">Phrases</div></div>
@@ -814,8 +815,7 @@ function wCard(w,showCat){
       <div class="xhu">🇭🇺 ${w.exHu}</div>
     </div>
     <div class="wact">
-      <button class="wb speak-btn" onclick="speakWord('${esc(w.hu)}','hu')" title="Hear Hungarian">🔊 HU</button>
-      <button class="wb speak-btn" onclick="speakWord('${esc(w.en)}','en')" title="Hear English">🔊 EN</button>
+      <button class="wb speak-btn" onclick="speakWord('${esc(w.hu)}')" title="Hear Hungarian pronunciation">🔊 Listen</button>
       <button class="wb ${isFav?'on':''}" onclick="toggleFav('${esc(w.en)}','${esc(w.hu)}',this)">⭐ ${isFav?'Saved':'Save'}</button>
       <button class="wb ${isLearned?'on':''}" onclick="toggleLearned('${esc(w.en)}','${esc(w.hu)}',this)">✅ ${isLearned?'Learned':'Mark'}</button>
     </div>
@@ -1035,25 +1035,18 @@ function filterCat(cat){
   document.querySelectorAll('.kb').forEach(b=>{b.classList.toggle('on',b.querySelector('.kn').textContent===cat);});
 }
 
-// SPEECH
-function speakWord(text, lang) {
-  if (!window.speechSynthesis) { alert("Your browser does not support speech. Try Chrome or Edge."); return; }
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = lang === 'hu' ? 'hu-HU' : 'en-US';
-  u.rate = 0.85;
-  u.pitch = 1;
-  // try to find a matching voice
-  const voices = window.speechSynthesis.getVoices();
-  const match = voices.find(v => v.lang.startsWith(lang === 'hu' ? 'hu' : 'en'));
-  if (match) u.voice = match;
-  window.speechSynthesis.speak(u);
+// SPEECH — ResponsiveVoice Hungarian Female
+function speakWord(text) {
+  if (typeof responsiveVoice === 'undefined') {
+    alert('Audio needs internet connection. Please connect and reload the page.');
+    return;
+  }
+  responsiveVoice.cancel();
+  responsiveVoice.speak(text, 'Hungarian Female', { rate: 0.9, pitch: 1, volume: 1 });
 }
 function speakFC() {
-  if (fcWords.length) speakWord(fcWords[fcIdx].hu, 'hu');
+  if (fcWords.length) speakWord(fcWords[fcIdx].hu);
 }
-// load voices early
-window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 
 // INIT
 updateStats();
