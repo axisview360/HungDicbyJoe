@@ -60,7 +60,6 @@ button{cursor:pointer;font-family:inherit}
 .wb{background:none;border:1px solid var(--border);border-radius:5px;padding:2px 8px;font-size:.7rem;color:var(--text2);transition:all var(--tr)}
 .wb:hover{border-color:var(--accent);color:var(--accent)}
 .wb.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
-.speak-btn:active{background:var(--accent3)!important;color:#fff!important}
 .wcat{font-size:.66rem;color:var(--text2);margin-top:2px}
 .pag{display:flex;justify-content:center;gap:6px;margin-top:18px;flex-wrap:wrap}
 .pb{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:4px 11px;font-size:.8rem;color:var(--text2);cursor:pointer;transition:all var(--tr)}
@@ -180,7 +179,6 @@ button{cursor:pointer;font-family:inherit}
 <div class="hero">
 <h1>Learn Hungarian Today</h1>
 <p>From first greetings to professional fluency. 1,500+ words, 500+ phrases, flashcards, quizzes and more.</p>
-    <p style="margin-top:10px;font-size:.8rem;opacity:.85;background:rgba(255,255,255,.15);display:inline-block;padding:5px 12px;border-radius:50px">🔊 Tap 'Listen' on any word to hear it spoken by a Hungarian voice (requires internet)</p>
 <div class="hstats">
 <div class="hs"><div class="n" id="hw">0</div><div class="l">Words</div></div>
 <div class="hs"><div class="n">500+</div><div class="l">Phrases</div></div>
@@ -229,7 +227,7 @@ button{cursor:pointer;font-family:inherit}
 <div class="fscn">
 <div class="fcard" id="fcard" onclick="flipFC()">
 <div class="ffr"><div class="fw" id="fcw">Loading…</div><div class="fh">Tap to reveal Hungarian</div></div>
-<div class="fbk"><div class="ft" id="fct">—</div><div class="fp" id="fcp">—</div><div class="fe" id="fcee">—</div><div class="feh" id="fceh">—</div><button class="fbtn" style="margin-top:8px;font-size:.8rem;padding:5px 14px" onclick="event.stopPropagation();speakFC()">🔊 Listen</button></div>
+<div class="fbk"><div class="ft" id="fct">—</div><div class="fp" id="fcp">—</div><div class="fe" id="fcee">—</div><div class="feh" id="fceh">—</div></div>
 </div>
 </div>
 <p style="font-size:.76rem;color:var(--text2)">Tap card to flip</p>
@@ -814,7 +812,6 @@ function wCard(w,showCat){
       <div class="xhu">🇭🇺 ${w.exHu}</div>
     </div>
     <div class="wact">
-      <button class="wb speak-btn" onclick="speakWord('${esc(w.hu)}')" title="Hear Hungarian pronunciation">🔊 Listen</button>
       <button class="wb ${isFav?'on':''}" onclick="toggleFav('${esc(w.en)}','${esc(w.hu)}',this)">⭐ ${isFav?'Saved':'Save'}</button>
       <button class="wb ${isLearned?'on':''}" onclick="toggleLearned('${esc(w.en)}','${esc(w.hu)}',this)">✅ ${isLearned?'Learned':'Mark'}</button>
     </div>
@@ -1034,23 +1031,7 @@ function filterCat(cat){
   document.querySelectorAll('.kb').forEach(b=>{b.classList.toggle('on',b.querySelector('.kn').textContent===cat);});
 }
 
-// SPEECH — MyMemory TTS API (free, real Hungarian voice from server, no API key needed)
-let currentAudio = null;
-function speakWord(text) {
-  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
-  const encoded = encodeURIComponent(text);
-  const url = `https://api.mymemory.translated.net/api/tts?q=${encoded}&lang=hu-HU`;
-  currentAudio = new Audio(url);
-  currentAudio.playbackRate = 0.85;
-  currentAudio.volume = 1;
-  currentAudio.play().catch(err => {
-    console.error('Audio error:', err);
-    alert('Could not play audio. Make sure you are connected to the internet.');
-  });
-}
-function speakFC() {
-  if (fcWords.length) speakWord(fcWords[fcIdx].hu);
-}
+
 
 // INIT
 updateStats();
